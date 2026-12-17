@@ -148,3 +148,26 @@ h3 { letter-spacing: -0.005em; }
 ::selection { background: #fff; color: var(--bg); }
 
 :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* Justified body paragraphs on wider screens (phones stay left-aligned to avoid word gaps). */
+@media (min-width: 700px) {
+  main p,
+  main li {
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+  main p.label,
+  main p.loc,
+  main p.seeking,
+  main p.headline,
+  main p.tagline,
+  main .contact-box p,
+  main figcaption,
+  main .tags,
+  main td,
+  main th {
+    text-align: inherit;
+    hyphens: manual;
+  }
+}
