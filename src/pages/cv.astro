@@ -1,0 +1,132 @@
+---
+// Public-safe résumé, generated from the same data as the site (no phone number or private details).
+// The downloadable PDF in /public is printed from this page; see README "Résumé PDF".
+import { getCollection } from 'astro:content';
+import '@fontsource-variable/inter';
+import { profile, experience, education, publications, skills } from '../data/profile';
+
+const site = 'namanshetty29.github.io';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order).slice(0, 5);
+const pubs = publications.filter((p) => p.kind === 'Conference paper');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{profile.name} — Résumé</title>
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <h1>{profile.name}</h1>
+        <p class="role">{profile.role} · {profile.headline}</p>
+        <p class="contact">
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>{' · '}<a href={`https://${site}`}>{site}</a>{' · '}<a
+            href={profile.links.linkedin}>linkedin.com/in/naman-kumar-shetty</a
+          >{' · '}<a href={profile.links.github}>github.com/namanshetty29</a>
+        </p>
+        <p class="contact">{profile.location} · {profile.seeking}</p>
+      </header>
+
+      <section>
+        <h2>Education</h2>
+        {
+          education.map((e) => (
+            <div class="row">
+              <div>
+                <strong>{e.school}</strong>, {e.degree}
+                <span class="muted"> · {e.detail}</span>
+              </div>
+              <span class="date">{e.period}</span>
+            </div>
+          ))
+        }
+      </section>
+
+      <section>
+        <h2>Selected projects</h2>
+        {
+          projects.map((p) => (
+            <div class="item">
+              <div class="row">
+                <strong>{p.data.title}</strong>
+                <span class="date">{p.data.period}</span>
+              </div>
+              <p>{p.data.short}</p>
+              <p class="muted small">
+                {p.data.tags.slice(0, 6).join(' · ')} · <a href={`https://${site}/projects/${p.id}/`}>case study</a>
+              </p>
+            </div>
+          ))
+        }
+      </section>
+
+      <section>
+        <h2>Experience</h2>
+        {
+          experience.map((x) => (
+            <div class="item">
+              <div class="row">
+                <div>
+                  <strong>{x.role}</strong>, {x.org}
+                </div>
+                <span class="date">{x.period}</span>
+              </div>
+              <ul>
+                {x.points.map((pt) => (
+                  <li>{pt.replace(/\s*\(see project \d+\)/, '')}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </section>
+
+      <section>
+        <h2>Publication</h2>
+        {pubs.map((p) => <p>{p.citation}</p>)}
+      </section>
+
+      <section>
+        <h2>Skills</h2>
+        {
+          skills.map((s) => (
+            <p class="skill">
+              <strong>{s.title}:</strong> {s.items.join(', ')}
+            </p>
+          ))
+        }
+      </section>
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  @page { size: Letter; margin: 0.5in 0.55in; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9eef5; color: #14202e; font: 10pt/1.38 'Inter Variable', system-ui, sans-serif; }
+  .page { max-width: 8.5in; margin: 24px auto; background: #fff; padding: 0.5in 0.55in; box-shadow: 0 2px 18px rgba(0, 0, 0, 0.12); }
+  a { color: #0b3d7a; text-decoration: none; }
+  header { border-bottom: 2px solid #0b2d52; padding-bottom: 8px; margin-bottom: 6px; }
+  h1 { margin: 0; font-size: 22pt; letter-spacing: 0.02em; color: #0b2d52; }
+  .role { margin: 2px 0 4px; font-weight: 600; color: #0b2d52; }
+  .contact { margin: 1px 0; font-size: 9pt; color: #3a4a5c; }
+  h2 { font-size: 10.5pt; text-transform: uppercase; letter-spacing: 0.12em; color: #0b2d52; border-bottom: 1px solid #c4d0de; margin: 12px 0 5px; padding-bottom: 2px; }
+  .row { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .date { white-space: nowrap; font-size: 9pt; color: #3a4a5c; }
+  .item { margin-bottom: 6px; break-inside: avoid; }
+  .item p { margin: 1px 0; }
+  ul { margin: 2px 0 0; padding-left: 16px; }
+  li { margin: 1px 0; }
+  .muted { color: #4a5a6c; }
+  .small { font-size: 8.8pt; }
+  .skill { margin: 2px 0; }
+  section p { margin: 2px 0; }
+  @media print {
+    body { background: #fff; }
+    .page { margin: 0; padding: 0; box-shadow: none; max-width: none; }
+  }
+</style>

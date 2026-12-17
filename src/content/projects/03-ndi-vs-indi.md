@@ -1,10 +1,11 @@
 ---
-order: 4
-code: "04"
+order: 3
+code: "03"
 title: Nonlinear Flight Control — NDI vs INDI Under Model Mismatch
 short: How much does incremental dynamic inversion buy you when the control-effectiveness model is 40% wrong? A pitch-axis study with noise, disturbances and filtering trade-offs.
 period: 2025 – 2026
 context: Virginia Tech nonlinear systems / independent study
+featured: true
 status: complete
 tags: [NDI, INDI, MATLAB/Simulink, Robustness, Filtering]
 metrics:

@@ -1,6 +1,6 @@
 ---
-order: 5
-code: "05"
+order: 6
+code: "06"
 title: Mach 3 Mixed-Compression Inlet
 short: Oblique-shock inlet design by hand, then checked against ANSYS Fluent — shock structure, pressure recovery and off-design behavior.
 period: 2022 – 2023

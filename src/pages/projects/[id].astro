@@ -15,7 +15,11 @@ const { project, prev, next } = Astro.props;
 const d = project.data;
 const { Content } = await render(project);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const statusText = { complete: 'Complete', 'in-progress': 'In progress', exploratory: 'Exploratory' }[d.status];
+// Only figures with real media are shown; entries without `src` stay in the front matter as a to-do list.
+const shown = d.figures.filter((f) => f.src);
+const wideFigs = shown.filter((f) => f.wide);
+const sideFigs = shown.filter((f) => !f.wide);
+const statusText ={ complete: 'Complete', 'in-progress': 'In progress', exploratory: 'Exploratory' }[d.status];
 ---
 
 <Base title={d.title} description={d.short}>
@@ -64,16 +68,27 @@ const statusText = { complete: 'Complete', 'in-progress': 'In progress', explora
       )
     }
 
-    <div class="body-grid">
+    {
+      wideFigs.length > 0 && (
+        <section class="wide-figs">
+          <p class="label">Results</p>
+          {wideFigs.map((f, i) => (
+            <FigureSlot caption={f.caption} src={f.src} alt={f.alt} index={i + 1} />
+          ))}
+        </section>
+      )
+    }
+
+    <div class:list={['body-grid', { solo: sideFigs.length === 0 }]}>
       <div class="prose">
         <Content />
       </div>
       {
-        d.figures.length > 0 && (
+        sideFigs.length > 0 && (
           <aside class="figs">
             <p class="label">Evidence</p>
-            {d.figures.map((f, i) => (
-              <FigureSlot caption={f.caption} src={f.src} alt={f.alt} index={i + 1} />
+            {sideFigs.map((f, i) => (
+              <FigureSlot caption={f.caption} src={f.src} alt={f.alt} index={wideFigs.length + i + 1} />
             ))}
           </aside>
         )
@@ -98,7 +113,7 @@ const statusText = { complete: 'Complete', 'in-progress': 'In progress', explora
   h1 { font-size: clamp(38px, 5.4vw, 64px); margin: 14px 0 12px; line-height: 0.98; }
   .lede { font-size: 19px; color: var(--muted); margin: 0 0 22px; }
   .facts { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 0 0 18px; }
-  .facts dt { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--hud); }
+  .facts dt { font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--hud); }
   .facts dd { margin: 2px 0 0; font-size: 14.5px; }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; }
   .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
@@ -110,6 +125,8 @@ const statusText = { complete: 'Complete', 'in-progress': 'In progress', explora
   .mn { font-size: 12px; color: var(--dim); }
 
   .body-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 48px; align-items: start; }
+  .body-grid.solo { grid-template-columns: minmax(0, 1fr); }
+  .wide-figs { display: grid; gap: 26px; margin: 0 0 48px; }
   .figs { display: grid; gap: 22px; position: sticky; top: 86px; }
 
   .prose { max-width: 72ch; color: #dbe7f6; font-size: 16.5px; }

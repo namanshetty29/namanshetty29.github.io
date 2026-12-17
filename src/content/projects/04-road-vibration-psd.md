@@ -1,12 +1,12 @@
 ---
-order: 3
-code: "03"
+order: 4
+code: "04"
 title: Road Vibration → Laboratory PSD & Fatigue Equivalence
 short: Turning measured truck/road acceleration into laboratory random-vibration profiles, then checking spectral fidelity and fatigue-equivalent severity on instrumented shaker fixtures.
 period: Aug 2025 – Present
 context: Graduate Research Assistant — CPULD, Virginia Tech
 status: in-progress
-featured: true
+featured: false
 tags: [MATLAB, Welch PSD, GRMS, Rainflow, Dirlik, Shaker testing, Accelerometers]
 metrics:
   - { label: "Fixture target band", value: "3–25 Hz", note: "Cantilever natural-frequency design" }

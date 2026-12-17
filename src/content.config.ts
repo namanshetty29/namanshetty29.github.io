@@ -20,7 +20,7 @@ const projects = defineCollection({
     links: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
     // Figures: give `src` (path under /public) when you have the image; leave it out to show a placeholder slot.
     figures: z
-      .array(z.object({ caption: z.string(), src: z.string().optional(), alt: z.string().optional() }))
+      .array(z.object({ caption: z.string(), src: z.string().optional(), alt: z.string().optional(), wide: z.boolean().optional() }))
       .default([]),
   }),
 });

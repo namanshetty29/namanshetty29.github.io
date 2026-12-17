@@ -1,6 +1,6 @@
 ---
-order: 8
-code: "08"
+order: 5
+code: "05"
 title: UAV Prototypes — Design, PX4 Integration & Ground Test
 short: Three UAV prototypes taken from CAD to integrated, ground-tested hardware, with Simulink models used to troubleshoot what the hardware did.
 period: Jun 2021 – Sep 2022

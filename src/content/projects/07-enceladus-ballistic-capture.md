@@ -1,6 +1,6 @@
 ---
-order: 6
-code: "06"
+order: 7
+code: "07"
 title: Ballistic Capture & Trajectory Optimization for Enceladus
 short: Weak-stability-boundary transfers and ballistic capture for Enceladus exploration — co-authored AIAA SciTech 2026 paper.
 period: 2025 – 2026
@@ -8,7 +8,11 @@ context: Spacecraft mission-analysis research
 status: complete
 tags: [Orbital mechanics, WSB transfers, Trajectory optimization, Numerical propagation]
 metrics:
-  - { label: "AIAA SciTech Forum paper", value: "2026-0283", note: "Co-author" }
+  - { label: "Total mission ΔV with gravity assists + ballistic capture", value: "5.09 km/s", note: "vs 7.75 km/s for a direct transfer (paper result)" }
+  - { label: "Interplanetary transfer strategies compared", value: "7", note: "Direct transfer to multi-flyby sequences" }
+  - { label: "AIAA SciTech 2026 paper", value: "2026-0283", note: "Co-author" }
+links:
+  - { label: "Paper on AIAA ARC", url: "https://arc.aiaa.org/doi/10.2514/6.2026-0283" }
 figures:
   - { caption: "Ballistic-capture trajectory near Enceladus." }
   - { caption: "Transfer geometry / capture conditions." }
@@ -25,4 +29,4 @@ Explore low-energy weak-stability-boundary (WSB) transfers that let a spacecraft
 
 ## Publication
 
-N. K. Shetty et al., “Ballistic Capture Dynamics and Trajectory Optimization for Enceladus Exploration Using Weak Stability Boundary Transfers,” *AIAA SciTech Forum*, Paper 2026-0283, 2026.
+S. Nerella and N. K. Shetty, “Ballistic Capture Dynamics and Trajectory Optimization for Observation of Enceladus,” *AIAA SciTech 2026 Forum*, AIAA 2026-0283, 2026. [doi:10.2514/6.2026-0283](https://doi.org/10.2514/6.2026-0283)

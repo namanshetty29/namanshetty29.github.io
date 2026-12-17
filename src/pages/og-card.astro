@@ -1,0 +1,28 @@
+---
+// 1200×630 social share card. Screenshot this page to public/img/og.jpg (see README "Share image").
+import Base from '../layouts/Base.astro';
+import BlueprintAircraft from '../components/BlueprintAircraft.astro';
+import { profile } from '../data/profile';
+---
+
+<Base title="Share card" bare noindex>
+  <div class="card">
+    <div class="txt">
+      <p class="label">{profile.role} · M.S. Virginia Tech</p>
+      <h1>Naman Kumar<br />Shetty</h1>
+      <p class="hl mono">{profile.headline}</p>
+      <p class="seek">{profile.seeking}</p>
+      <p class="url mono">namanshetty29.github.io</p>
+    </div>
+    <div class="art"><BlueprintAircraft /></div>
+  </div>
+</Base>
+
+<style>
+  .card { width: 1200px; height: 630px; display: grid; grid-template-columns: 560px 1fr; align-items: center; gap: 10px; padding: 0 56px; }
+  h1 { font-size: 92px; line-height: 0.95; margin: 10px 0 22px; }
+  .hl { color: #fff; font-size: 17px; letter-spacing: 0.1em; text-transform: uppercase; border-block: 1px solid var(--line-2); padding: 8px 0; display: inline-block; margin: 0 0 18px; }
+  .seek { font-size: 21px; color: #fff; border-left: 3px solid var(--amber); padding-left: 12px; margin: 0 0 26px; }
+  .url { color: var(--amber); font-size: 18px; margin: 0; }
+  .art { width: 100%; }
+</style>

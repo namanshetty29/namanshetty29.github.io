@@ -34,3 +34,12 @@ npm run build      # output in dist/
 2. `git remote add origin https://github.com/namanshetty29/namanshetty29.github.io.git && git push -u origin main`
 3. In the repo: **Settings → Pages → Source: GitHub Actions**.
 4. Site goes live at https://namanshetty29.github.io
+
+## Résumé PDF and share image
+
+Both are generated from pages on the site, so they stay in sync with `src/data/profile.ts`:
+
+- `/cv/` is the public résumé (no phone number). Print it to `public/Naman_Kumar_Shetty_Resume.pdf` (Letter, background graphics on), or use Playwright `page.pdf()` against `npm run preview`.
+- `/og-card/` is the 1200×630 social share card. Screenshot it at 1200×630 to `public/img/og.jpg`.
+
+Both pages are `noindex` and excluded from the sitemap. Figures with no `src` in a project's front matter are not shown on the site; they act as a to-do list.

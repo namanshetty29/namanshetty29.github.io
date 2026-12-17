@@ -9,8 +9,8 @@ status: complete
 featured: true
 tags: [MATLAB OOP, Simulink, S-functions, fmincon (SQP), Python, CesiumJS, FlightGear, JSBSim]
 metrics:
-  - { label: "C172 service ceiling (optimized climb)", value: "6,085 m", note: "Model output at 2,550 lb — not flight test" }
   - { label: "Cruise trim residual norm", value: "1.16e-7", note: "C172, 1,500 m, Mach 0.15" }
+  - { label: "States in the nonlinear rigid-body model", value: "12", note: "Position, velocity, attitude, body rates" }
   - { label: "Aircraft classes on one framework", value: "4", note: "C172 · F-16 · 737 · quadrotor" }
 links:
   - { label: "Framework repo (Idopt-Lab)", url: "https://github.com/Idopt-Lab/aircraft-flight-simulator" }
@@ -46,15 +46,15 @@ Build one reusable flight-dynamics platform that any aircraft can be dropped int
 - **HOTAS/joystick pilot-in-the-loop** environment: Python/pygame → Simulink S-functions → FlightGear / CesiumJS over UDP/WebSocket.
 - Verification via force/moment equilibrium, trim residuals, analytical checks, published reference data, **JSBSim comparisons**, parameter sweeps and repeatable diagnostic plots.
 
-## Key results
+## Key results: model vs. reference
 
-| Check | Result |
-|---|---|
-| C172 cruise trim, 1,500 m, M 0.15 | normalized residual norm **1.16e-7** |
-| C172 service ceiling, 2,550 lb | **6,085 m** (19,963 ft) |
-| C172 absolute ceiling, 2,550 lb | **6,923 m** (22,714 ft) |
+| Quantity (C172, 2,550 lb) | Model | Published reference | Status |
+|---|---|---|---|
+| Cruise trim, 1,500 m, M 0.15 | residual norm **1.16e-7** | (solver convergence check) | Converged |
+| Service ceiling | **19,963 ft** (6,085 m) | **14,000 ft** ([Cessna Skyhawk spec](https://cessna.txtav.com/en/piston/cessna-skyhawk)) | **Open: model ~43%&nbsp;high** |
+| Absolute ceiling | 22,714 ft (6,923 m) | not published | No reference |
 
-> These are outputs of the configured model, not flight-test or certification results.
+> **The ceiling mismatch is a known open item, not a result.** The model predicts about 6,000 ft more ceiling than the published figure. That means it has too much excess power at altitude. The parts of the model that set high-altitude climb rate are engine power lapse with density, propeller efficiency and drag. The next step is to reconcile them one at a time against published rate-of-climb data. Until that is done, the ceiling is shown here as a calibration gap, not a performance claim. All model values are outputs of the configured model, not flight-test results.
 
 ## My contribution
 

@@ -19,13 +19,15 @@ export const profile = {
     linkedin: 'https://www.linkedin.com/in/naman-kumar-shetty/',
     github: 'https://github.com/namanshetty29',
   },
-  // Set to a path under /public (e.g. '/Naman_Shetty_CV.pdf') once a public-ready CV is added.
-  cv: null as string | null,
+  // Job-search line shown under the name in the hero.
+  seeking: 'Seeking full-time roles in flight dynamics, controls and simulation',
+  // Public-safe résumé (no phone number). Regenerate the PDF from /cv/ (see README).
+  cv: '/Naman_Kumar_Shetty_Resume.pdf' as string | null,
 };
 
 // Readouts shown in the hero "HUD" panel. All are model / simulation outputs, labelled as such on the page.
 export const readouts = [
-  { label: 'SVC CEIL', value: '6,085 m', note: 'C172 model, 2,550 lb' },
+  { label: 'DERIV XCHK', value: '≤ 1.6 %', note: 'RAVEN sweep vs VSPAERO stability run' },
   { label: 'TRIM RES', value: '1.16e-7', note: 'normalized residual norm' },
   { label: 'INDI RMSE', value: '0.004°', note: 'vs 1.951° NDI, 40% mismatch' },
   { label: 'VSPAERO', value: '234 cases', note: 'α/β grid, RAVEN SWFT' },
@@ -126,8 +128,8 @@ export const publications = [
   {
     kind: 'Conference paper',
     citation:
-      'N. K. Shetty et al., “Ballistic Capture Dynamics and Trajectory Optimization for Enceladus Exploration Using Weak Stability Boundary Transfers,” AIAA SciTech Forum, Paper 2026-0283, 2026.',
-    url: null as string | null, // add the AIAA ARC / DOI link here
+      'S. Nerella and N. K. Shetty, “Ballistic Capture Dynamics and Trajectory Optimization for Observation of Enceladus,” AIAA SciTech 2026 Forum, AIAA 2026-0283, 2026. doi:10.2514/6.2026-0283',
+    url: 'https://doi.org/10.2514/6.2026-0283' as string | null,
   },
   {
     kind: 'Presentation',

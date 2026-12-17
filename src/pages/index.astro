@@ -18,14 +18,15 @@ const rest = projects.filter((p) => !p.data.featured);
       <div class="hero-text">
         <p class="label">{profile.role} · M.S. Virginia Tech 2026</p>
         <h1>Naman Kumar<br />Shetty</h1>
+        <p class="seeking"><span class="dot" aria-hidden="true"></span>{profile.seeking}</p>
         <p class="headline mono">{profile.headline}</p>
         <p class="tagline">{profile.tagline}</p>
         <div class="cta">
           <a class="btn primary" href="#projects">View projects</a>
+          {profile.cv && <a class="btn primary" href={`${base}${profile.cv}`} target="_blank" rel="noopener">↓ Résumé (PDF)</a>}
           <a class="btn" href={`mailto:${profile.email}`}>Get in touch</a>
           <a class="btn" href={profile.links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
           <a class="btn" href={profile.links.github} target="_blank" rel="noopener">GitHub</a>
-          {profile.cv && <a class="btn" href={profile.cv} target="_blank" rel="noopener">CV (PDF)</a>}
         </div>
         <p class="loc mono">{profile.location} · <a href={`${base}/fly/`}>✈ or fly the interactive map</a></p>
       </div>
@@ -246,7 +247,9 @@ const rest = projects.filter((p) => !p.data.featured);
   .headline { color: #fff; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 16px; padding: 6px 0; border-block: 1px solid var(--line-2); display: inline-block; }
   .tagline { font-size: 19px; color: var(--muted); max-width: 38ch; margin: 0 0 28px; }
   .cta { display: flex; flex-wrap: wrap; gap: 10px; }
-  .loc { margin-top: 24px; font-size: 12px; color: var(--dim); }
+  .seeking { display: inline-flex; align-items: center; gap: 10px; margin: 4px 0 18px; padding: 7px 14px 7px 12px; border: 1px solid rgba(255, 213, 107, 0.55); background: rgba(255, 213, 107, 0.08); color: #fff; font-size: 15px; font-weight: 500; }
+  .seeking .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 4px rgba(255, 213, 107, 0.18); flex: none; }
+  .loc { margin-top: 24px; font-size: 13.5px; color: var(--muted); }
   .loc a { color: var(--amber); }
 
   /* spec table */
@@ -255,10 +258,10 @@ const rest = projects.filter((p) => !p.data.featured);
   .spec-table caption { text-align: left; padding: 0 0 8px; }
   .spec-table td { width: 25%; vertical-align: top; padding: 16px 18px; border: 1px solid var(--line); }
   .spec-table span { display: block; }
-  .spec-table .k { font-size: 10.5px; letter-spacing: 0.14em; color: var(--dim); }
+  .spec-table .k { font-size: 12px; letter-spacing: 0.14em; color: var(--dim); }
   .spec-table .v { font-family: var(--draft); font-weight: 600; font-size: 34px; line-height: 1.1; color: #fff; }
   .spec-table .n { font-size: 12.5px; color: var(--muted); }
-  .caveat { font-size: 11px; color: var(--dim); margin: 8px 0 0; }
+  .caveat { font-size: 12.5px; color: var(--dim); margin: 8px 0 0; }
 
   /* projects */
   .grid { display: grid; gap: 20px; }
@@ -297,7 +300,7 @@ const rest = projects.filter((p) => !p.data.featured);
   .about-text p { color: #d6e4f5; margin: 0 0 16px; }
   .portrait { margin: 0 0 26px; max-width: 300px; padding: 10px 10px 8px; background: #f4f8ff; box-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.6); transform: rotate(-1.2deg); }
   .portrait img { display: block; width: 100%; height: auto; }
-  .portrait figcaption { display: flex; justify-content: space-between; font-size: 10.5px; letter-spacing: 0.08em; color: #29496d; margin-top: 8px; }
+  .portrait figcaption { display: flex; justify-content: space-between; font-size: 12px; letter-spacing: 0.08em; color: #29496d; margin-top: 8px; }
   .edu { margin-top: 26px; display: grid; gap: 12px; }
   .edu-row { display: grid; gap: 2px; padding: 12px 14px; border: 1px solid var(--line); border-left: 3px solid #fff; background: var(--panel); }
   .muted { color: var(--muted); }

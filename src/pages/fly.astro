@@ -10,12 +10,12 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 const AIRPORTS: Record<string, { code: string; x: number; y: number }> = {
   '01-six-dof-flight-sim': { code: 'SIM6', x: 2350, y: 880 },
   '02-raven-swft-evtol': { code: 'RVN', x: 2920, y: 720 },
-  '03-road-vibration-psd': { code: 'PSD', x: 3020, y: 1380 },
-  '04-ndi-vs-indi': { code: 'INDI', x: 2660, y: 1900 },
-  '05-mach3-inlet': { code: 'M3', x: 2060, y: 2140 },
-  '06-enceladus-ballistic-capture': { code: 'ENC', x: 1420, y: 2200 },
-  '07-cubesat-thermal': { code: 'SAT', x: 820, y: 1880 },
-  '08-uav-prototypes': { code: 'UAV', x: 600, y: 1260 },
+  '04-road-vibration-psd': { code: 'PSD', x: 3020, y: 1380 },
+  '03-ndi-vs-indi': { code: 'INDI', x: 2660, y: 1900 },
+  '06-mach3-inlet': { code: 'M3', x: 2060, y: 2140 },
+  '07-enceladus-ballistic-capture': { code: 'ENC', x: 1420, y: 2200 },
+  '08-cubesat-thermal': { code: 'SAT', x: 820, y: 1880 },
+  '05-uav-prototypes': { code: 'UAV', x: 600, y: 1260 },
   '09-co2-heat-pump': { code: 'CO2', x: 860, y: 660 },
 };
 

@@ -1,6 +1,6 @@
 ---
-order: 7
-code: "07"
+order: 8
+code: "08"
 title: 2U CubeSat Thermal Subsystem
 short: Transient orbital thermal models for a student nanosatellite — solar, albedo and Earth-IR loads through eclipse, and passive vs active control trades.
 period: May 2020 – Jun 2023
