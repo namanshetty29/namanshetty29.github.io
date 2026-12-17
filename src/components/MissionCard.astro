@@ -9,14 +9,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const statusText = { complete: 'Complete', 'in-progress': 'In progress', exploratory: 'Exploratory' }[d.status];
 const keyMetric = d.metrics[0];
 // Photos only: charts (.svg) read badly when cropped to a thumbnail.
-const cover = d.figures.find((f) => f.src && !/\.(mp4|webm|svg)$/i.test(f.src));
+const cover = d.cover ?? d.figures.find((f) => f.src && !/\.(mp4|webm|svg)$/i.test(f.src))?.src;
 ---
 
 <a class:list={['sheet', { featured: d.featured }]} href={`${base}/projects/${project.id}/`}>
   {
     cover ? (
       <div class="thumb print-wrap">
-        <img class="print" src={`${base}${cover.src}`} alt="" loading="lazy" decoding="async" />
+        <img class:list={{ print: !d.cover }} src={`${base}${cover}`} alt="" loading="lazy" decoding="async" />
       </div>
     ) : (
       <div class="thumb drafted" aria-hidden="true">
@@ -34,7 +34,7 @@ const cover = d.figures.find((f) => f.src && !/\.(mp4|webm|svg)$/i.test(f.src));
   }
   <div class="body">
     <h3>{d.title}</h3>
-    <p class="short">{d.short}</p>
+    <p class="short">{d.card ?? d.short}</p>
     {
       keyMetric && (
         <div class="metric">

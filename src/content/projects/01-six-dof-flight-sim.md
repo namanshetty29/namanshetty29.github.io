@@ -1,8 +1,9 @@
 ---
 order: 1
 code: "01"
-title: Modular 6-DOF Flight Dynamics, Controls & Performance Framework
-short: "An aircraft-agnostic nonlinear simulation platform — one architecture flying a Cessna 172, F-16, Boeing 737 and a quadrotor, with constrained trim, performance optimization and pilot-in-the-loop visualization."
+title: Aircraft-Agnostic Modular Framework (AAMF)
+short: "A nonlinear 6-DOF flight simulator — one architecture flying a Cessna 172, F-16, Boeing 737 and a quadrotor, with constrained trim, performance optimization and pilot-in-the-loop visualization."
+card: "One 6-DOF flight simulator that flies a Cessna 172, F-16, Boeing 737 and quadrotor, with trim, performance and pilot-in-the-loop."
 period: 2025 – 2026
 context: M.S. project — Intelligent Design Optimization Laboratory, Virginia Tech
 status: complete
@@ -15,17 +16,19 @@ metrics:
 links:
   - { label: "Framework repo (Idopt-Lab)", url: "https://github.com/Idopt-Lab/aircraft-flight-simulator" }
 figures:
-  - { caption: "Flying my framework in the pilot-in-the-loop station: rudder pedals and controls feed the Simulink model, and the aircraft is rendered over real terrain in CesiumJS on the curved display.", src: "/projects/six-dof/sim-station-flying.webp", alt: "Naman seated at a flight-simulator rig with rudder pedals and a laptop, a curved monitor showing an aircraft flying over satellite terrain" }
+  - { wide: true, src: "/projects/six-dof/architecture.svg", caption: "AAMF architecture. Each aircraft is assembled from interchangeable modules into one Aircraft object, and every analysis and simulation uses that same object.", alt: "Block diagram: geometry, mass, aerodynamics, propulsion and control modules feed one Aircraft object, which feeds trim and performance analysis and the Simulink 6-DOF simulation, which drives the visualization. A pilot-in-the-loop block feeds the simulation." }
+  - { wide: true, src: "/projects/six-dof/c172-climb.svg", caption: "Cessna 172 climb check against the handbook. Correcting how engine power falls with altitude removes about 2,700 ft of the ceiling error. The offset already present at sea level points to the propeller model.", alt: "Line plot of best rate of climb against altitude. The handbook curve is lowest, the corrected model lies between it and the original model, and both model curves start at 884 feet per minute at sea level against 730 in the handbook." }
+  - { caption: "Flying AAMF in the pilot-in-the-loop station: rudder pedals and controls feed the Simulink model, and the aircraft is rendered over real terrain in CesiumJS on the curved display.", src: "/projects/six-dof/sim-station-flying.webp", alt: "Naman seated at a flight-simulator rig with rudder pedals and a laptop, a curved monitor showing an aircraft flying over satellite terrain" }
   - { caption: "Pilot-in-the-loop station: HOTAS stick, throttle and rudder pedals driving the simulation, with a C172 rendered in CesiumJS.", src: "/projects/six-dof/hotas-cockpit.webp", alt: "Flight simulator station with curved monitor showing a Cessna 172 over terrain, side monitors with MATLAB, joystick, throttle quadrant and rudder pedals" }
   - { caption: "F-16 model flying in CesiumJS alongside the MATLAB/Simulink model during development.", src: "/projects/six-dof/cesium-f16-simulink.webp", alt: "Monitor showing an F-16 rendered in CesiumJS next to MATLAB code and a Simulink diagram" }
-  - { caption: "Framework architecture — components, loads, actuators, environment and state integration." }
+  - { caption: "Video: the AAMF quadrotor flying over a runway, rendered in CesiumJS.", src: "/projects/six-dof/quadrotor-cesium.mp4", alt: "Screen recording of a simulated quadrotor flying above a runway, seen from several camera angles" }
   - { caption: "Trim solver convergence / normalized residual history." }
   - { caption: "Performance sweep: required vs available power and specific excess power." }
 ---
 
 ## Objective
 
-Build one reusable flight-dynamics platform that any aircraft can be dropped into — fixed-wing or multirotor — so trim, stability, performance and control studies don't have to be rewritten per vehicle.
+Build the Aircraft-Agnostic Modular Framework (AAMF), one reusable flight-dynamics platform that any aircraft can be dropped into — fixed-wing or multirotor — so trim, stability, performance and control studies don't have to be rewritten per vehicle.
 
 ## What I built
 
@@ -47,16 +50,28 @@ Build one reusable flight-dynamics platform that any aircraft can be dropped int
 - **HOTAS/joystick pilot-in-the-loop** environment: Python/pygame → Simulink S-functions → FlightGear / CesiumJS over UDP/WebSocket.
 - Verification via force/moment equilibrium, trim residuals, analytical checks, published reference data, **JSBSim comparisons**, parameter sweeps and repeatable diagnostic plots.
 
-## Key results: model vs. reference
+## Key results: model vs. handbook
 
-| Quantity (C172, 2,550 lb) | Model | Published reference | Status |
+| Cessna 172, 2,550 lb | Original model | Corrected engine lapse | Cessna handbook |
 |---|---|---|---|
-| Cruise trim, 1,500 m, M 0.15 | residual norm **1.16e-7** | (solver convergence check) | Converged |
-| Service ceiling | **19,963 ft** (6,085 m) | **14,000 ft** ([Cessna Skyhawk spec](https://cessna.txtav.com/en/piston/cessna-skyhawk)) | **Open: model ~43%&nbsp;high** |
-| Absolute ceiling | 22,714 ft (6,923 m) | not published | No reference |
+| Climb rate at sea level | 884 ft/min | 884 ft/min | **730 ft/min** |
+| Service ceiling | 19,960 ft (+43%) | **17,300 ft (+24%)** | **14,000 ft** |
+| Absolute ceiling | 22,710 ft | 19,740 ft | not published |
 
-> **The ceiling mismatch is a known open item, not a result.** The model predicts about 6,000 ft more ceiling than the published figure. That means it has too much excess power at altitude. The parts of the model that set high-altitude climb rate are engine power lapse with density, propeller efficiency and drag. The next step is to reconcile them one at a time against published rate-of-climb data. Until that is done, the ceiling is shown here as a calibration gap, not a performance claim. All model values are outputs of the configured model, not flight-test results.
+Handbook values are from the Cessna 172S Pilot's Operating Handbook ([published specifications](https://cessna.txtav.com/en/piston/cessna-skyhawk)). Cruise trim at 1,500 m and Mach 0.15 converges to a residual norm of 1.16e-7, which shows the solver works, not that the model is accurate.
+
+### Tracing the ceiling error
+
+1. **Engine power at altitude (corrected).** The original model reduced power in direct proportion to air density. A real piston engine loses power faster, because its friction losses do not shrink with altitude. The standard Gagg–Farrar correction, P/P₀ = σ − (1 − σ)/7.55, lowers the service ceiling by about 2,700 ft.
+2. **Propeller match (open).** The model already climbs 154 ft/min too fast at sea level, where the altitude correction has no effect. At full throttle and zero airspeed it turns about 2,570 RPM, while the handbook gives 2,300–2,400 RPM. The modeled propeller lets the engine run too fast and deliver too much power.
+3. **Next step.** The propeller table is provisional: it was scaled to a single cruise point and represents a different propeller from the one in the handbook. It will be replaced and checked against both the RPM range and the full climb table.
+
+> The corrected model still overpredicts the ceiling by 24%, so it is shown as a calibration in progress, not a performance claim. All model values are simulation outputs, not flight-test results.
 
 ## My contribution
 
 Framework architecture, the 6-DOF dynamics, trim and performance optimization, stability analysis, controller examples, the pilot-in-the-loop pipeline and the verification workflow — documented with assumptions, solver settings and known limitations in Git.
+
+## Working with
+
+AAMF was my M.S. project at Virginia Tech with **Dr. Darshan Sarojini**, who chaired my committee. **Ben Sandbrook**, also from Virginia Tech, helped with the project and with setting it up.

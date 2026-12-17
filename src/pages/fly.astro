@@ -8,7 +8,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 
 // Airport code + map position (world is 3600 × 2600 px) for each project, by id.
 const AIRPORTS: Record<string, { code: string; x: number; y: number }> = {
-  '01-six-dof-flight-sim': { code: 'SIM6', x: 2350, y: 880 },
+  '01-six-dof-flight-sim': { code: 'AAMF', x: 2350, y: 880 },
   '02-raven-swft-evtol': { code: 'RVN', x: 2920, y: 720 },
   '04-road-vibration-psd': { code: 'PSD', x: 3020, y: 1380 },
   '03-ndi-vs-indi': { code: 'INDI', x: 2660, y: 1900 },
@@ -28,11 +28,11 @@ const dests = [
   ...projects.map((p) => {
     const a = AIRPORTS[p.id] ?? { code: p.data.code, x: 400 + p.data.order * 300, y: 400 };
     const m = p.data.metrics[0];
-    const cover = p.data.figures.find((f) => f.src);
+    const cover = p.data.cover ?? p.data.figures.find((f) => f.src && !/\.(mp4|webm)$/i.test(f.src))?.src;
     return {
       id: p.id, code: a.code, name: p.data.title.split(' — ')[0], kind: p.data.status,
       sub: p.data.short, metric: m ? `${m.value} · ${m.label}` : undefined,
-      url: `${base}/projects/${p.id}/`, x: a.x, y: a.y, img: cover?.src ? `${base}${cover.src}` : undefined,
+      url: `${base}/projects/${p.id}/`, x: a.x, y: a.y, img: cover ? `${base}${cover}` : undefined,
     };
   }),
   {

@@ -10,7 +10,7 @@ export const profile = {
     'I model, simulate, control and test flight vehicles, from first-principles equations of motion to instrumented hardware.',
   about: [
     'Aerospace engineer with an M.S. from Virginia Tech (2026) and a B.E. from R.V. College of Engineering, Bengaluru. My work centres on flight dynamics, controls and simulation, backed by hands-on test experience.',
-    'My main project is an aircraft-agnostic, nonlinear 6-DOF simulation framework: one architecture that flies a Cessna 172, F-16, Boeing 737 and a quadrotor, with constrained trim, performance optimization, stability analysis and pilot-in-the-loop visualization. I have also worked on aerodynamic modeling (OpenVSP/VSPAERO, ANSYS Fluent), nonlinear flight control, vibration testing and fatigue, UAV hardware integration, transcritical CO₂ test rigs and CubeSat thermal analysis.',
+    'My main project is the Aircraft-Agnostic Modular Framework (AAMF), a nonlinear 6-DOF flight simulator: one architecture that flies a Cessna 172, F-16, Boeing 737 and a quadrotor, with constrained trim, performance optimization, stability analysis and pilot-in-the-loop visualization. I have also worked on aerodynamic modeling (OpenVSP/VSPAERO, ANSYS Fluent), nonlinear flight control, vibration testing and fatigue, UAV hardware integration, transcritical CO₂ test rigs and CubeSat thermal analysis.',
     'I work best on problems that run the full loop from physics to model to hardware to test, and I put particular weight on the last step: checking models honestly against reference data.',
   ],
   location: 'Blacksburg, VA · Open to U.S. relocation',
@@ -27,9 +27,9 @@ export const profile = {
 
 // Readouts shown in the hero "HUD" panel. All are model / simulation outputs, labelled as such on the page.
 export const readouts = [
-  { label: 'DERIV XCHK', value: '≤ 1.6 %', note: 'RAVEN sweep vs VSPAERO stability run' },
-  { label: 'TRIM RES', value: '1.16e-7', note: 'normalized residual norm' },
-  { label: 'INDI RMSE', value: '0.004°', note: 'vs 1.951° NDI, 40% mismatch' },
+  { label: 'DERIV XCHK', value: '≤ 1.6 %', note: 'RAVEN: two VSPAERO routes agree (consistency check)' },
+  { label: 'TRIM RES', value: '1.16e-7', note: 'C172 trim solver convergence' },
+  { label: 'INDI RMSE', value: '0.004°', note: 'vs 1.951° NDI, no noise (6.93° with noise + disturbance)' },
   { label: 'VSPAERO', value: '234 cases', note: 'α/β grid, RAVEN SWFT' },
 ];
 

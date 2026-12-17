@@ -3,6 +3,7 @@ order: 4
 code: "04"
 title: Road Vibration → Laboratory PSD & Fatigue Equivalence
 short: "Turning measured truck/road acceleration into laboratory random-vibration profiles, then checking spectral fidelity and fatigue-equivalent severity on instrumented shaker fixtures."
+card: "Turning measured truck vibration into shaker-table tests that aim to reproduce the same damage."
 period: Aug 2025 – Present
 context: Graduate Research Assistant — CPULD, Virginia Tech
 status: in-progress
@@ -13,7 +14,8 @@ metrics:
   - { label: "Profile methods compared", value: "4", note: "Shires · NTL · Rouillard · Charles-style" }
   - { label: "Basquin sensitivity", value: "m = 4, 6, 8", note: "Illustrative exponents" }
 figures:
-  - { caption: "Instrumented spring-platform / cantilever fixture on the shaker." }
+  - { src: "/projects/vibration/shaker-setup.webp", caption: "Natural-frequency setup on the Virginia Tech shaker table: cantilever rulers clamped to the frames (left) and the loaded box fixture (right).", alt: "Shaker table with thin metal rulers clamped across two white frames on the left and a plywood box fixture on the right" }
+  - { src: "/projects/vibration/cantilever-rulers.webp", caption: "Cantilever rulers with accelerometers at the tips. Free length and tip mass set each natural frequency.", alt: "Metal rulers clamped to a wooden frame, extending over the edge of a shaker table with sensor cables attached" }
   - { caption: "Raw road acceleration time history with segmentation / rejection." }
   - { caption: "Field PSD vs candidate laboratory drive profiles." }
   - { caption: "Fatigue-equivalent severity comparison across methods." }
@@ -42,7 +44,8 @@ MATLAB pipelines for measured truck/road records:
 - Built a **parameter-fitted cantilever natural-frequency model** (free length, beam mass, tip sensor mass) and used length/mass sweeps to pick settings targeting 3–25 Hz.
 - Investigated the effect of ~7–8 g sensor mass, clamp/boundary conditions, material, geometry and placement; explored aluminum and stainless-steel candidates.
 - Troubleshot DAQ setup and signal-quality issues.
+- Testing was carried out with Mohammad Shadman Sakib.
 
 ## Output
 
-Presented at the **CPULD Annual Meeting, October 2026** — road-to-lab excitation, instrumented response testing, PSD and fatigue-equivalent methods, and fixture/model development.
+Presented at the **CPULD Annual Meeting, October 2026** — road-to-lab excitation, instrumented response testing, PSD and fatigue-equivalent methods, and fixture/model development. Measured results will be added once they are published.

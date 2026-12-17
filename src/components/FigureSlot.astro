@@ -11,7 +11,7 @@ const isVideo = url ? /\.(mp4|webm)$/i.test(url) : false;
   {
     url ? (
       isVideo ? (
-        <video src={url} controls muted playsinline preload="metadata" aria-label={alt ?? caption} />
+        <video src={`${url}#t=0.1`} controls muted playsinline preload="metadata" aria-label={alt ?? caption} />
       ) : (
         <img src={url} alt={alt ?? caption} loading="lazy" decoding="async" />
       )

@@ -9,6 +9,8 @@ const projects = defineCollection({
     code: z.string(), // mission code shown on cards, e.g. "01"
     title: z.string(),
     short: z.string(),
+    card: z.string().optional(), // shorter text for the home page card; falls back to `short`
+    cover: z.string().optional(), // card and flight-map picture (path under /public); falls back to the first photo
     resume: z.string().optional(), // crisp one-liner for the CV; falls back to `short`
     period: z.string(),
     context: z.string(), // where / for whom

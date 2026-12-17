@@ -3,6 +3,7 @@ order: 7
 code: "07"
 title: Ballistic Capture & Trajectory Optimization for Enceladus
 short: "Weak-stability-boundary transfers and ballistic capture for Enceladus exploration — co-authored AIAA SciTech 2026 paper."
+cover: "/projects/enceladus/cover.webp"
 period: 2025 – 2026
 context: Spacecraft mission-analysis research
 status: complete
@@ -14,6 +15,7 @@ metrics:
 links:
   - { label: "Paper on AIAA ARC", url: "https://arc.aiaa.org/doi/10.2514/6.2026-0283" }
 figures:
+  - { src: "/projects/enceladus/delta-v.svg", caption: "Total mission ΔV: gravity assists with ballistic capture against a direct transfer (paper result).", alt: "Bar chart: direct transfer 7.75 kilometres per second, gravity assists with ballistic capture 5.09 kilometres per second" }
   - { caption: "Ballistic-capture trajectory near Enceladus." }
   - { caption: "Transfer geometry / capture conditions." }
 ---
