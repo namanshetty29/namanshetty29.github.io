@@ -15,10 +15,11 @@ metrics:
 links:
   - { label: "Framework repo (Idopt-Lab)", url: "https://github.com/Idopt-Lab/aircraft-flight-simulator" }
 figures:
+  - { caption: "Pilot-in-the-loop station: HOTAS stick, throttle and rudder pedals driving the simulation, with a C172 rendered in CesiumJS.", src: "/projects/six-dof/hotas-cockpit.webp", alt: "Flight simulator station with curved monitor showing a Cessna 172 over terrain, side monitors with MATLAB, joystick, throttle quadrant and rudder pedals" }
+  - { caption: "F-16 model flying in CesiumJS alongside the MATLAB/Simulink model during development.", src: "/projects/six-dof/cesium-f16-simulink.webp", alt: "Monitor showing an F-16 rendered in CesiumJS next to MATLAB code and a Simulink diagram" }
   - { caption: "Framework architecture — components, loads, actuators, environment and state integration." }
   - { caption: "Trim solver convergence / normalized residual history." }
   - { caption: "Performance sweep: required vs available power and specific excess power." }
-  - { caption: "Pilot-in-the-loop: HOTAS → Simulink → CesiumJS visualization." }
 ---
 
 ## Objective

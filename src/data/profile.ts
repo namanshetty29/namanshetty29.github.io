@@ -70,7 +70,7 @@ export const experience = [
     place: 'Bengaluru, India',
     period: 'Aug 2023 – Jul 2024',
     points: [
-      'Supported sizing, fabrication and commissioning of transcritical CO₂ heat-pump and chiller rigs.',
+      'Supported sizing, fabrication and commissioning of transcritical CO₂ heat-pump and chiller rigs (see project 09).',
       'Produced PTC Creo assemblies, layouts and fabrication drawings; compared measured trends with MATLAB cycle predictions.',
     ],
   },

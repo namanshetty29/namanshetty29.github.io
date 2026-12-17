@@ -7,10 +7,19 @@ const d = project.data;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const statusText = { complete: 'Complete', 'in-progress': 'In progress', exploratory: 'Exploratory' }[d.status];
 const keyMetric = d.metrics[0];
+const cover = d.figures.find((f) => f.src && !/\.(mp4|webm)$/i.test(f.src));
 ---
 
 <a class:list={['card', { featured: d.featured }]} href={`${base}/projects/${project.id}/`}>
   <span class="corner tl"></span><span class="corner br"></span>
+  {
+    cover && (
+      <div class="thumb">
+        <img src={`${base}${cover.src}`} alt="" loading="lazy" decoding="async" />
+        <span class="thumb-tag mono">● PHOTO</span>
+      </div>
+    )
+  }
   <div class="top">
     <span class="code mono">MSN-{d.code}</span>
     <span class:list={['status', d.status]}>{statusText}</span>
@@ -54,6 +63,11 @@ const keyMetric = d.metrics[0];
   .corner.br { bottom: -1px; right: -1px; border-bottom: 2px solid; border-right: 2px solid; border-bottom-right-radius: var(--radius); }
   .card:hover .corner { opacity: 1; }
 
+  .thumb { position: relative; margin: -22px -22px 4px; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius) var(--radius) 0 0; border-bottom: 1px solid var(--line); }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; filter: saturate(0.9) contrast(1.05); transition: transform 0.4s ease; }
+  .card:hover .thumb img { transform: scale(1.04); }
+  .thumb::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(14, 22, 32, 0.85)); }
+  .thumb-tag { position: absolute; z-index: 1; left: 12px; bottom: 10px; font-size: 10.5px; letter-spacing: 0.14em; color: var(--hud); }
   .top { display: flex; justify-content: space-between; align-items: center; }
   .code { font-size: 12px; color: var(--dim); letter-spacing: 0.1em; }
   h3 { font-size: 19px; margin: 0; }

@@ -142,6 +142,11 @@ const rest = projects.filter((p) => !p.data.featured);
       <div class="section-head"><span class="label">04 / Systems check</span><h2>About & skills</h2><span class="rule"></span></div>
       <div class="about-grid">
         <div class="about-text">
+          <figure class="portrait">
+            <img src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/img/naman.webp`} alt={`Portrait of ${profile.name}`} width="640" height="819" loading="lazy" />
+            <span class="pc tl"></span><span class="pc tr"></span><span class="pc bl"></span><span class="pc br"></span>
+            <figcaption class="mono"><span>ID · {profile.callsign}</span><span class="ok">VERIFIED</span></figcaption>
+          </figure>
           {profile.about.map((p) => <p>{p}</p>)}
           <div class="edu">
             {
@@ -261,6 +266,14 @@ const rest = projects.filter((p) => !p.data.featured);
   /* about */
   .about-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px; }
   .about-text p { color: #c3d1dd; margin: 0 0 16px; }
+  .portrait { position: relative; margin: 0 0 26px; max-width: 300px; padding: 10px; }
+  .portrait img { display: block; width: 100%; height: auto; border-radius: 6px; filter: saturate(0.95); }
+  .portrait .pc { position: absolute; width: 18px; height: 18px; border-color: var(--hud); }
+  .portrait .tl { top: 0; left: 0; border-top: 2px solid; border-left: 2px solid; }
+  .portrait .tr { top: 0; right: 0; border-top: 2px solid; border-right: 2px solid; }
+  .portrait .bl { bottom: 26px; left: 0; border-bottom: 2px solid; border-left: 2px solid; }
+  .portrait .br { bottom: 26px; right: 0; border-bottom: 2px solid; border-right: 2px solid; }
+  .portrait figcaption { display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 0.14em; color: var(--dim); margin-top: 8px; padding: 0 2px; }
   .edu { margin-top: 26px; display: grid; gap: 12px; }
   .edu-row { display: grid; gap: 2px; padding: 12px 14px; border-left: 2px solid var(--hud-dim); background: rgba(14, 22, 32, 0.6); }
   .muted { color: var(--muted); }
