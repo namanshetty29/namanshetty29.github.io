@@ -104,7 +104,7 @@ export const experience = [
     place: 'Bengaluru, India',
     period: 'May 2020 – Jun 2023',
     points: [
-      'Transient thermal models for the RVSAT-1 2U CubeSat (SSO design orbit) using STK, MATLAB/Simulink and Thermal Desktop.',
+      'Transient thermal models for the RVSAT-1 2U CubeSat in LEO using STK, MATLAB/Simulink and Thermal Desktop.',
       'RVSAT-1 later launched on ISRO’s PSLV-C60 (December 2024).',
     ],
   },

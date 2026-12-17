@@ -10,7 +10,7 @@ tags: [STK, Thermal Desktop, MATLAB/Simulink, MLI, Orbital thermal]
 metrics:
   - { label: "Launched on PSLV-C60 (POEM-4)", value: "Dec 2024", note: "After I graduated" }
   - { label: "CubeSat with a microbiology payload", value: "2U", note: "1.88 kg, about 100 × 100 × 233 mm" }
-  - { label: "Design orbit", value: "LEO / SSO", note: "Flew at 350 km, 55° on POEM-4" }
+  - { label: "Low Earth orbit (LEO)", value: "350 km", note: "55° inclination, on POEM-4" }
 links:
   - { label: "RVSAT-1 mission page", url: "https://www.teamantariksh.in/rvsat/" }
 figures:
@@ -24,11 +24,11 @@ RVSAT-1 is a 2U nanosatellite built by students of [Team Antariksh](https://www.
 
 ## Objective
 
-Keep the satellite's batteries, payload and avionics inside their temperature limits through the sunlit and eclipse parts of a **sun-synchronous orbit (SSO)**, the orbit we designed for. The flight itself used a different low Earth orbit, the one available on POEM-4.
+Keep the satellite's batteries, payload and avionics inside their temperature limits through the sunlit and eclipse parts of a low Earth orbit.
 
 ## What I did
 
-- Thermal models for LEO/SSO: **solar input, Earth albedo and IR, eclipse transitions**, transient external and internal temperatures.
+- Thermal models for low Earth orbit: **solar input, Earth albedo and IR, eclipse transitions**, transient external and internal temperatures.
 - Used **STK, MATLAB/Simulink and Thermal Desktop** to estimate fluxes and compare thermal-control options against component limits.
 - Traded passive options — surface properties, insulation/**MLI**, radiation and conduction paths — and simplified active regulation / PID models.
 - Coordinated thermal interfaces with power, avionics, payload and mechanical teams; prepared subsystem review material and MATLAB thermal-environment workflows.
