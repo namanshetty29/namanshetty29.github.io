@@ -7,11 +7,11 @@ export const profile = {
   role: 'Aerospace Engineer',
   headline: 'Flight dynamics · Controls · Simulation · Test',
   tagline:
-    'I model, simulate, control and test flight vehicles — from first-principles equations of motion to instrumented hardware on a shaker table.',
+    'I love the whole journey of a flying thing: from equations on a whiteboard, to a model that flies on screen, to hardware I can hold, shake and test.',
   about: [
-    'M.S. Aerospace Engineering graduate from Virginia Tech. My flagship work is an aircraft-agnostic, nonlinear six-degree-of-freedom simulation framework with constrained trim and performance optimization, stability analysis and pilot-in-the-loop visualization.',
-    'Around that core I have worked on aerodynamic modeling (OpenVSP/VSPAERO, ANSYS Fluent), nonlinear flight control, experimental vibration testing and fatigue, UAV hardware integration, transcritical CO₂ test rigs and CubeSat thermal analysis.',
-    'I like problems that run the full loop: physics → model → design → integration → test → correlation → an engineering decision.',
+    'I’m happiest when I understand why something flies, and happier still when I get to build it and check. That curiosity took me from aerospace engineering at R.V. College of Engineering in Bengaluru to an M.S. at Virginia Tech, and through labs where the work ranged from satellites to shaker tables.',
+    'The project I’m proudest of is a flight-simulation framework built from first principles: one set of equations that can fly a Cessna 172, an F-16, a Boeing 737 and a quadrotor. It trims, optimizes and linearizes, and then lets you sit down with rudder pedals and fly what you modeled. Around it sit the other things I’ve come to love: aerodynamic modeling, nonlinear control, vibration testing, UAV hardware, CO₂ test rigs and a little CubeSat thermal work.',
+    'What ties it all together is the loop: physics, then a model, then hardware, then the honest comparison between them. That last step is my favourite. It is where a model either earns your trust or teaches you something new.',
   ],
   location: 'Blacksburg, VA · Open to U.S. relocation',
   email: 'namanshetty29@vt.edu',
@@ -172,7 +172,11 @@ export const offDuty = [
   {
     kicker: 'Leadership',
     title: 'From a classroom idea to a department tradition',
-    text: 'AeroMania began when a classmate suggested a small event. I offered to take it on, and the idea grew into something bigger: a fest where aerospace students could learn basic flight physics through games and competitions. It started with just a few of us. From there I found volunteers, built the team and shared out the work, got the permissions, and worked on the name, logo, social media and publicity. I also led sponsorship and outreach, bringing in collaborators like the Aeronautical Society of India, who supported the fest with speakers and judges. Closer to the day came the timeline, coordinating people during the fest and setting up backstage. The fest lasted three days; getting there took two months. A core team of about 15 students carried it together, and we raised roughly $30K in sponsorship. It has kept running since and is now a tradition in the department.',
+    text: [
+      'It started with a classmate’s offhand suggestion: what if we ran a small event? I said I’d take it on, and somewhere along the way “small” stopped being the plan. We pictured a fest where aerospace students could learn flight physics by playing games and competing, not by sitting through another lecture.',
+      'At first it was just a few of us around a table. Then came the long list: finding volunteers, building a team and sharing out the work, chasing permissions, giving it a name and a logo, running social media and publicity, and knocking on doors for sponsorship. The Aeronautical Society of India joined us as a collaborator, bringing speakers and judges. In the final weeks it was timelines and checklists; during the fest, it was coordinating people and setting up backstage.',
+      'Three days of fest, two months of work, a core team of about 15 and roughly $30K raised. It has kept running ever since and is now a tradition in the department. That is still my favourite part of the story.',
+    ],
     link: { label: 'AeroMania on Instagram', url: 'https://www.instagram.com/aeromania_rvce/' },
     img: '/img/aeromania-team.webp',
     alt: 'Large group photo of the AeroMania organizing team outdoors, with Naman seated in the centre front',
@@ -181,7 +185,10 @@ export const offDuty = [
   {
     kicker: 'Hands-on',
     title: 'Building drones, fixing everything else',
-    text: 'Outside of work I build quadcopters by hand: frames, motors, ESCs, wiring and flight controllers. The habit doesn’t stop there. A leaking tap, a light that won’t switch on, a loose wire or a small appliance that needs some soldering: I would rather open it up and fix it myself than call someone. I like living like an engineer, not just working as one.',
+    text: [
+      'Give me a leaking tap, a light that refuses to switch on or a gadget with a loose wire, and I’ll reach for a screwdriver before I reach for the phone. A bit of plumbing, some rewiring, a quick soldering job: I genuinely enjoy opening things up and making them work again.',
+      'Drones are the bigger version of the same habit. Frame, motors, ESCs, wiring and flight controller, all put together by hand until the thing finally lifts off. I don’t just want to work as an engineer; I like living like one.',
+    ],
     img: '/img/drone-build.webp',
     alt: 'Naman holding a hand-built quadcopter, with drone parts on a table behind him',
     caption: 'With one of my quadcopter builds.',
@@ -189,7 +196,10 @@ export const offDuty = [
   {
     kicker: 'Volunteering',
     title: 'Teaching physics with experiments',
-    text: 'I have volunteered at rural schools, teaching children fundamental physics through simple experiments they could build and try with their own hands. Watching an idea click the moment a small model actually moves is the best part. It is also a good reminder that the clearest explanation is usually a demonstration.',
+    text: [
+      'Some of my favourite teaching happened far from any university: in rural school classrooms, with a handful of simple materials and a room full of curious kids. We built small experiments together and watched physics happen right there on the desk.',
+      'There is a moment when a little model starts to move and a student’s face changes, because the idea has finally clicked. That moment taught me more about explaining things than any lecture did. The clearest explanation is almost always a demonstration.',
+    ],
     img: '/img/school-physics.webp',
     alt: 'Classroom of school students in blue uniforms gathered around a small model car on a desk; faces blurred',
     caption: 'Students trying out a small model during a physics session. Faces blurred for privacy.',
@@ -197,7 +207,10 @@ export const offDuty = [
   {
     kicker: 'On stage',
     title: 'Hosting events',
-    text: 'I enjoy being the emcee: keeping a program on time, keeping the audience with you, and handling the moments that go off script. It uses the same skills as presenting technical work: clear words, good timing and staying calm when plans change.',
+    text: [
+      'Hand me a microphone and I’m happy. I love being the emcee: keeping the program moving, reading the room, and smoothing things over when something goes off script, which it always does.',
+      'It turns out to be the same muscle as presenting engineering work. Say it clearly, time it well, and stay calm when the plan changes.',
+    ],
     img: '/img/emcee.webp',
     alt: 'Naman at a wooden podium with a microphone, in front of a blue stage backdrop',
     caption: 'Hosting on stage.',
@@ -218,7 +231,7 @@ export const hobbies: string[] = [
 
 // Short personality note shown above the hobby chips.
 export const offDutyNote =
-  'Away from the desk I like being on the move: long drives, hikes, and learning the local history of wherever I travel. I enjoy good company too, and I’m usually happy to be the friend who turns up with a toolkit.';
+  'When I’m not building or fixing something, I’m probably on the road. I love long drives and a good hike, and wherever I travel I end up digging into the local history, because the old stories are what make a place feel alive. I’m good company at a party too, and usually the friend who turns up with a toolkit, just in case.';
 
 // Smaller pieces of work listed under the main mission cards.
 export const moreWork = [

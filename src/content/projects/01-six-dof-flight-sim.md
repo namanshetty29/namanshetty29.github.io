@@ -2,7 +2,8 @@
 order: 1
 code: "01"
 title: Modular 6-DOF Flight Dynamics, Controls & Performance Framework
-short: An aircraft-agnostic nonlinear simulation platform — one architecture flying a Cessna 172, F-16, Boeing 737 and a quadrotor, with constrained trim, performance optimization and pilot-in-the-loop visualization.
+short: "One simulation framework, four very different aircraft. A Cessna 172, an F-16, a Boeing 737 and a quadrotor all fly on the same equations, with trim, performance optimization, and a pilot seat to fly them from."
+resume: "An aircraft-agnostic nonlinear simulation platform — one architecture flying a Cessna 172, F-16, Boeing 737 and a quadrotor, with constrained trim, performance optimization and pilot-in-the-loop visualization."
 period: 2025 – 2026
 context: M.S. project — Intelligent Design Optimization Laboratory, Virginia Tech
 status: complete

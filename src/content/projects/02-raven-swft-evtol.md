@@ -2,7 +2,8 @@
 order: 2
 code: "02"
 title: RAVEN SWFT eVTOL — Aerodynamic Database & Flight-Dynamics Integration
-short: Building a forward-flight aerodynamic database for a NASA-published lift-plus-cruise eVTOL in OpenVSP/VSPAERO, and wiring it into the 6-DOF framework.
+short: "Teaching a NASA-published eVTOL design to fly in simulation: building its forward-flight aerodynamic database in OpenVSP/VSPAERO and plugging it into my 6-DOF framework."
+resume: "Building a forward-flight aerodynamic database for a NASA-published lift-plus-cruise eVTOL in OpenVSP/VSPAERO, and wiring it into the 6-DOF framework."
 period: 2026 – Present
 context: Independent work on a NASA-published research configuration (not NASA employment or sponsored research)
 status: in-progress

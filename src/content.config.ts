@@ -8,7 +8,8 @@ const projects = defineCollection({
     order: z.number(),
     code: z.string(), // mission code shown on cards, e.g. "01"
     title: z.string(),
-    short: z.string(), // one-line card summary
+    short: z.string(),
+    resume: z.string().optional(), // crisp one-liner for the CV; falls back to `short`
     period: z.string(),
     context: z.string(), // where / for whom
     status: z.enum(['complete', 'in-progress', 'exploratory']),

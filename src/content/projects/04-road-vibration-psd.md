@@ -2,7 +2,8 @@
 order: 4
 code: "04"
 title: Road Vibration → Laboratory PSD & Fatigue Equivalence
-short: Turning measured truck/road acceleration into laboratory random-vibration profiles, then checking spectral fidelity and fatigue-equivalent severity on instrumented shaker fixtures.
+short: "A truck ride, recreated on a shaker table. Measured road vibration becomes a lab test profile, and then the real question: is the lab version as harsh as the road, spectrally and in fatigue?"
+resume: "Turning measured truck/road acceleration into laboratory random-vibration profiles, then checking spectral fidelity and fatigue-equivalent severity on instrumented shaker fixtures."
 period: Aug 2025 – Present
 context: Graduate Research Assistant — CPULD, Virginia Tech
 status: in-progress

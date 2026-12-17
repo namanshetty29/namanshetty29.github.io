@@ -55,7 +55,7 @@ const pubs = publications.filter((p) => p.kind === 'Conference paper');
                 <strong>{p.data.title}</strong>
                 <span class="date">{p.data.period}</span>
               </div>
-              <p>{p.data.short}</p>
+              <p>{p.data.resume ?? p.data.short}</p>
               <p class="muted small">
                 {p.data.tags.slice(0, 6).join(' · ')} · <a href={`https://${site}/projects/${p.id}/`}>case study</a>
               </p>
