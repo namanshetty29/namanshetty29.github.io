@@ -5,7 +5,7 @@ export const profile = {
   name: 'Naman Kumar Shetty',
   callsign: 'NKS',
   role: 'Aerospace Engineer',
-  headline: 'Flight dynamics · Controls · Simulation · Test',
+  headline: 'Flight dynamics & controls · Simulation · Design & analysis · Test',
   tagline:
     'I model, simulate, control and test flight vehicles, from first-principles equations of motion to instrumented hardware.',
   about: [
@@ -20,7 +20,7 @@ export const profile = {
     github: 'https://github.com/namanshetty29',
   },
   // Job-search line shown under the name in the hero.
-  seeking: 'Seeking full-time roles in flight dynamics, controls and simulation',
+  seeking: 'Open to full-time aerospace engineering roles',
   // Public-safe résumé (no phone number). Regenerate the PDF from /cv/ (see README).
   cv: '/Naman_Kumar_Shetty_Resume.pdf' as string | null,
 };
