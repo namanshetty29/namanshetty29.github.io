@@ -2,20 +2,23 @@
 order: 9
 code: "09"
 title: Transcritical CO₂ Heat-Pump & Chiller Test Rigs
-short: Helping take natural-refrigerant heat-pump and chiller systems from cycle calculations to fabricated, instrumented and commissioned laboratory hardware.
+short: Helped build and commission a 140 kW transcritical CO₂ heat pump — from cycle calculations to fabricated, instrumented, running hardware.
 period: Aug 2023 – Jul 2024
 context: Project Assistant — Indian Institute of Science (IISc), Bengaluru
 status: complete
 tags: [Thermodynamics, Vapor compression, PTC Creo, Instrumentation, Commissioning, MATLAB]
 metrics:
-  - { label: "Refrigerant", value: "CO₂ (R744)", note: "Transcritical cycle" }
+  - { label: "Heat-pump capacity", value: "140 kW", note: "Transcritical CO₂ system I helped build" }
+  - { label: "Refrigerant", value: "CO₂ (R744)", note: "Natural refrigerant, transcritical cycle" }
 figures:
-  - { caption: "140 kW transcritical CO₂ heat pump — one of the IISc experimental systems.", src: "/projects/co2-heat-pump/heat-pump-140kw.webp", alt: "Skid-mounted 140 kW transcritical carbon dioxide heat pump with insulated piping, compressor, gauges and a process schematic panel" }
+  - { caption: "The 140 kW transcritical CO₂ heat pump I helped build and commission at IISc (my photo).", src: "/projects/co2-heat-pump/heat-pump-140kw.webp", alt: "Skid-mounted 140 kW transcritical carbon dioxide heat pump with insulated piping, compressor, gauges and a process schematic panel" }
 ---
 
 ## Objective
 
-Turn transcritical CO₂ vapor-compression cycle concepts into working laboratory heat-pump and chiller systems, then check how measured performance compares with first-principles predictions.
+The photo shows the **140 kW transcritical CO₂ heat pump** I worked on at IISc: from component sizing and CAD through fabrication, instrumentation and commissioning.
+
+The goal was to turn transcritical CO₂ vapor-compression cycle concepts into working laboratory heat-pump and chiller systems, then check how measured performance compares with first-principles predictions.
 
 ## What I did
 
