@@ -18,6 +18,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta property="og:title" content={fullTitle} />
@@ -32,9 +33,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       !bare && (
         <header class="nav">
           <div class="wrap nav-inner">
-            <a class="brand" href={`${base}/`} aria-label="Home">
-              <span class="brand-mark">{profile.callsign}</span>
-              <span class="brand-name">{profile.name}</span>
+            <a class="brand" href={`${base}/`} aria-label={`${profile.name}, home`}>
+              <picture>
+                <source media="(max-width: 760px)" srcset={`${base}/brand/nks-monogram-white.svg`} />
+                <img src={`${base}/brand/nks-nav-white.svg`} alt="" height="40" />
+              </picture>
             </a>
             <nav aria-label="Main">
               <a href={`${base}/#projects`}>Projects</a>
@@ -77,6 +80,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   }
   .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 62px; }
   .brand { display: flex; align-items: center; gap: 12px; color: var(--text); }
+  .brand picture { display: block; }
+  .brand img { height: 40px; width: auto; display: block; }
   .brand:hover { text-decoration: none; }
   .brand-mark {
     font-family: var(--mono);
