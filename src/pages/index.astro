@@ -197,6 +197,11 @@ const rest = projects.filter((p) => !p.data.featured);
                 <span class="label">{o.kicker}</span>
                 <h3>{o.title}</h3>
                 <p>{o.text}</p>
+                {'link' in o && o.link && (
+                  <a class="od-link mono" href={o.link.url} target="_blank" rel="noopener">
+                    {o.link.label} ↗
+                  </a>
+                )}
               </div>
             </article>
           ))
@@ -332,6 +337,7 @@ const rest = projects.filter((p) => !p.data.featured);
   .od-body { padding: 18px 20px 22px; }
   .od-body h3 { font-size: 19px; margin: 6px 0 8px; }
   .od-body p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .od-link { display: inline-block; margin-top: 12px; font-size: 13px; }
   .hobbies { margin-top: 26px; display: grid; gap: 10px; }
   .hobby-list { display: flex; flex-wrap: wrap; gap: 8px; }
   .hobby-list .tag { font-size: 13px; padding: 5px 11px; color: var(--text); }

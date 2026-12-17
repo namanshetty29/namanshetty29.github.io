@@ -168,9 +168,10 @@ export const skills = [
 // "Beyond the lab" section: leadership, workshops, life outside work.
 export const offDuty = [
   {
-    kicker: 'Leadership',
-    title: 'Hosting AeroMania 2023',
-    text: 'Student/Core Coordinator for AeroMania 2023, our college technical fest. Helped lead planning with a core team of about 15 students, sponsor outreach, budget and logistics. Prior project records report roughly $30K in sponsorship.',
+    kicker: 'Leadership · Founder',
+    title: 'Starting AeroMania from scratch',
+    text: 'I started AeroMania, the aerospace technical fest at R.V. College of Engineering, from nothing: getting permissions, naming it, designing the logo, building and managing the organizing team, and running sponsorship. As core coordinator for AeroMania 2023, I led a core team of about 15 students through planning, budget and logistics, with roughly $30K raised in sponsorship.',
+    link: { label: 'AeroMania on Instagram', url: 'https://www.instagram.com/aeromania_rvce/' },
     img: '/img/aeromania-team.webp',
     alt: 'Large group photo of the AeroMania organizing team outdoors, with Naman seated in the centre front',
     caption: 'With the AeroMania organizing team. I’m front and centre.',
