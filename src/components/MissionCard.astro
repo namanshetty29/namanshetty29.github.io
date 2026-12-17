@@ -8,7 +8,8 @@ const d = project.data;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const statusText = { complete: 'Complete', 'in-progress': 'In progress', exploratory: 'Exploratory' }[d.status];
 const keyMetric = d.metrics[0];
-const cover = d.figures.find((f) => f.src && !/\.(mp4|webm)$/i.test(f.src));
+// Photos only: charts (.svg) read badly when cropped to a thumbnail.
+const cover = d.figures.find((f) => f.src && !/\.(mp4|webm|svg)$/i.test(f.src));
 ---
 
 <a class:list={['sheet', { featured: d.featured }]} href={`${base}/projects/${project.id}/`}>

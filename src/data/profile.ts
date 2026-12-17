@@ -186,6 +186,22 @@ export const offDuty = [
     alt: 'Naman holding a hand-built quadcopter, with drone parts on a table behind him',
     caption: 'With one of my quadcopter builds.',
   },
+  {
+    kicker: 'Volunteering',
+    title: 'Teaching physics with experiments',
+    text: 'I have volunteered at rural schools, teaching children fundamental physics through simple experiments they could build and try with their own hands. Watching an idea click the moment a small model actually moves is the best part. It is also a good reminder that the clearest explanation is usually a demonstration.',
+    img: '/img/school-physics.webp',
+    alt: 'Classroom of school students in blue uniforms gathered around a small model car on a desk; faces blurred',
+    caption: 'Students trying out a small model during a physics session. Faces blurred for privacy.',
+  },
+  {
+    kicker: 'On stage',
+    title: 'Hosting events',
+    text: 'I enjoy being the emcee: keeping a program on time, keeping the audience with you, and handling the moments that go off script. It uses the same skills as presenting technical work: clear words, good timing and staying calm when plans change.',
+    img: '/img/emcee.webp',
+    alt: 'Naman at a wooden podium with a microphone, in front of a blue stage backdrop',
+    caption: 'Hosting on stage.',
+  },
 ];
 
 // Hobbies / interests: shown as chips in "Beyond the lab" when the list is not empty.
@@ -193,6 +209,8 @@ export const hobbies: string[] = [
   'Building drones',
   'Home repairs: plumbing & wiring',
   'Soldering small electronics',
+  'Emceeing events',
+  'Volunteer teaching',
   'Long drives',
   'Hiking',
   'Local history wherever I travel',
