@@ -165,6 +165,29 @@ export const skills = [
   },
 ];
 
+// "Beyond the lab" section: leadership, workshops, life outside work.
+export const offDuty = [
+  {
+    kicker: 'Leadership',
+    title: 'Hosting AeroMania 2023',
+    text: 'Student/Core Coordinator for AeroMania 2023, our college technical fest. Helped lead planning with a core team of about 15 students, sponsor outreach, budget and logistics. Prior project records report roughly $30K in sponsorship.',
+    img: '/img/aeromania-team.webp',
+    alt: 'Large group photo of the AeroMania organizing team outdoors, with Naman seated in the centre front',
+    caption: 'With the AeroMania organizing team. I’m front and centre.',
+  },
+  {
+    kicker: 'Hands-on',
+    title: 'Drone workshop',
+    text: 'Building quadcopters by hand: frames, motors, ESCs, wiring and flight controllers laid out on the bench. The same hands-on habit runs through the three UAV prototypes I built at CDX Aerospace.',
+    img: '/img/drone-workshop.webp',
+    alt: 'Naman holding a quadcopter at a drone workshop, with parts and other participants on a table behind him',
+    caption: 'Drone workshop, with a quadcopter build.',
+  },
+];
+
+// Hobbies / interests: shown as chips in "Beyond the lab" when the list is not empty.
+export const hobbies: string[] = [];
+
 // Smaller pieces of work listed under the main mission cards.
 export const moreWork = [
   { title: 'Re-entry aerothermal — vortex-generator heat transfer', tags: 'CFD · inflatable aeroshell', period: 'Academic' },
