@@ -68,7 +68,7 @@ export const experience = [
   {
     role: 'Project Assistant',
     focus: 'Thermal-fluid systems, CAD, integration & commissioning',
-    org: 'Indian Institute of Science (IISc)',
+    org: 'ICER, Indian Institute of Science (IISc)',
     place: 'Bengaluru, India',
     period: 'Aug 2023 – Jul 2024',
     points: [
@@ -99,12 +99,13 @@ export const experience = [
   },
   {
     role: 'Thermal Subsystem Engineer',
-    focus: '2U nanosatellite — student engineering team',
+    focus: 'RVSAT-1, a student-built 2U nanosatellite',
     org: 'Team Antariksh, R.V. College of Engineering',
     place: 'Bengaluru, India',
     period: 'May 2020 – Jun 2023',
     points: [
-      'Transient thermal models for a 2U CubeSat in LEO/SSO using STK, MATLAB/Simulink and Thermal Desktop.',
+      'Transient thermal models for the RVSAT-1 2U CubeSat in LEO/SSO using STK, MATLAB/Simulink and Thermal Desktop.',
+      'RVSAT-1 later launched on ISRO’s PSLV-C60 (December 2024).',
     ],
   },
 ];

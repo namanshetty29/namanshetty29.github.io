@@ -74,4 +74,10 @@ Framework architecture, the 6-DOF dynamics, trim and performance optimization, s
 
 ## Working with
 
-AAMF was my M.S. project at Virginia Tech with **Dr. Darshan Sarojini**, who chaired my committee. **Ben Sandbrook**, also from Virginia Tech, helped with the project and with setting it up.
+AAMF was my M.S. project at Virginia Tech. My committee:
+
+- **Dr. Darshan Sarojini** (chair), Assistant Professor, Aerospace and Ocean Engineering, Virginia Tech
+- **Dr. Nicholas F. Polys**, Director of Visualization, Advanced Research Computing, Virginia Tech
+- **Dr. Mehdi Vahab**, Manager, Mechanical and Aerospace Engineering, MathWorks
+
+**Ben Sandbrook**, also from Virginia Tech, helped with the project and with setting it up.

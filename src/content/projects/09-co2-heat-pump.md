@@ -4,19 +4,21 @@ code: "09"
 title: Transcritical CO₂ Heat-Pump & Chiller Test Rigs
 short: "Helped build and commission a 140 kW transcritical CO₂ heat pump — from cycle calculations to fabricated, instrumented, running hardware."
 period: Aug 2023 – Jul 2024
-context: Project Assistant — Indian Institute of Science (IISc), Bengaluru
+context: Project Assistant — Interdisciplinary Centre for Energy Research (ICER), Indian Institute of Science (IISc), Bengaluru
 status: complete
 tags: [Thermodynamics, Vapor compression, PTC Creo, Instrumentation, Commissioning, MATLAB]
 metrics:
   - { label: "Heat-pump capacity", value: "140 kW", note: "Transcritical CO₂ system I helped build" }
   - { label: "Refrigerant", value: "CO₂ (R744)", note: "Natural refrigerant, transcritical cycle" }
+links:
+  - { label: "ICER lab page", url: "https://icer.iisc.ac.in/research/mechanical-and-thermal-systems/" }
 figures:
   - { caption: "The 140 kW transcritical CO₂ heat pump I helped build and commission at IISc (my photo).", src: "/projects/co2-heat-pump/heat-pump-140kw.webp", alt: "Skid-mounted 140 kW transcritical carbon dioxide heat pump with insulated piping, compressor, gauges and a process schematic panel" }
 ---
 
 ## Objective
 
-The photo shows the **140 kW transcritical CO₂ heat pump** I worked on at IISc: from component sizing and CAD through fabrication, instrumentation and commissioning.
+The photo shows the **140 kW transcritical CO₂ heat pump** I worked on in the [Mechanical and Thermal Systems](https://icer.iisc.ac.in/research/mechanical-and-thermal-systems/) group at IISc's Interdisciplinary Centre for Energy Research (ICER), whose research includes natural-refrigerant heating and cooling: from component sizing and CAD through fabrication, instrumentation and commissioning.
 
 The goal was to turn transcritical CO₂ vapor-compression cycle concepts into working laboratory heat-pump and chiller systems, then check how measured performance compares with first-principles predictions.
 
