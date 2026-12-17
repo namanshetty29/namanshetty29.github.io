@@ -20,7 +20,10 @@ const statusText = { complete: 'Complete', 'in-progress': 'In progress', explora
 
 <Base title={d.title} description={d.short}>
   <article class="wrap cs">
-    <a class="back mono" href={`${base}/#missions`}>← All projects</a>
+    <div class="backs">
+      <a class="back mono fly" href={`${base}/`}>✈ Take off again (back to map)</a>
+      <a class="back mono" href={`${base}/overview/#missions`}>All projects</a>
+    </div>
 
     <header class="cs-head">
       <div class="cs-top">
@@ -86,7 +89,9 @@ const statusText = { complete: 'Complete', 'in-progress': 'In progress', explora
 
 <style>
   .cs { padding-top: 40px; }
+  .backs { display: flex; flex-wrap: wrap; gap: 10px 22px; }
   .back { font-size: 13px; color: var(--muted); }
+  .back.fly { color: var(--amber); }
   .cs-head { margin: 26px 0 34px; max-width: 860px; }
   .cs-top { display: flex; gap: 18px; align-items: center; }
   .code { color: var(--dim); font-size: 13px; letter-spacing: 0.1em; }
