@@ -32,3 +32,12 @@ The goal was to turn transcritical CO₂ vapor-compression cycle concepts into w
 ## Model vs measurement
 
 Compared measured pressure, temperature and thermal-performance trends with first-principles and **MATLAB cycle predictions**; documented uncertainties, operating limits, test observations and possible design/test improvements.
+
+## Working with
+
+I worked on this project at IISc under:
+
+- **[Dr. Pramod Kumar](https://mecheng.iisc.ac.in/people/pramod-kumar)**, Professor and Chairperson of ICER and associate faculty in Mechanical Engineering
+- **Vinod Laguri**, doctoral researcher in Mechanical Engineering, whose [PhD research](https://mecheng.iisc.ac.in/wp-content/uploads/2026/07/Colloquium-Abstract-Vinod_29_July_2026.pdf) on natural-refrigerant systems includes a 140 kW heat pump for bulk cooking
+
+**Vijay** also helped with the project.
