@@ -1,0 +1,60 @@
+---
+order: 1
+code: "01"
+title: Modular 6-DOF Flight Dynamics, Controls & Performance Framework
+short: An aircraft-agnostic nonlinear simulation platform — one architecture flying a Cessna 172, F-16, Boeing 737 and a quadrotor, with constrained trim, performance optimization and pilot-in-the-loop visualization.
+period: 2025 – 2026
+context: M.S. project — Intelligent Design Optimization Laboratory, Virginia Tech
+status: complete
+featured: true
+tags: [MATLAB OOP, Simulink, S-functions, fmincon (SQP), Python, CesiumJS, FlightGear, JSBSim]
+metrics:
+  - { label: "C172 service ceiling (optimized climb)", value: "6,085 m", note: "Model output at 2,550 lb — not flight test" }
+  - { label: "Cruise trim residual norm", value: "1.16e-7", note: "C172, 1,500 m, Mach 0.15" }
+  - { label: "Aircraft classes on one framework", value: "4", note: "C172 · F-16 · 737 · quadrotor" }
+links:
+  - { label: "Framework repo (Idopt-Lab)", url: "https://github.com/Idopt-Lab/aircraft-flight-simulator" }
+figures:
+  - { caption: "Framework architecture — components, loads, actuators, environment and state integration." }
+  - { caption: "Trim solver convergence / normalized residual history." }
+  - { caption: "Performance sweep: required vs available power and specific excess power." }
+  - { caption: "Pilot-in-the-loop: HOTAS → Simulink → CesiumJS visualization." }
+---
+
+## Objective
+
+Build one reusable flight-dynamics platform that any aircraft can be dropped into — fixed-wing or multirotor — so trim, stability, performance and control studies don't have to be rewritten per vehicle.
+
+## What I built
+
+### Architecture & physics
+- Object-oriented MATLAB/Simulink framework where **geometry, aerodynamic and propulsive loads, actuators, environment, fuel, mass/inertia and state integration** talk through reusable interfaces.
+- **Twelve-state nonlinear rigid-body propagation**: 6-DOF translational/rotational equations, Euler-angle kinematics, wind/body/NED transformations, moment transport, CG effects and consistent force/moment aggregation.
+- Interchangeable aerodynamic models: coefficient lookups and aircraft-level force/moment interfaces, DATCOM-derived data, α/β effects, stability derivatives and control deflections.
+- Propulsion models for **piston/propeller, turbofan, afterburning turbojet and multirotor**, with throttle/actuator dynamics, fuel flow and changing mass properties.
+- A generalized **Simulink S-function interface** carrying state, named control inputs, body forces/moments, fuel flow, mass and inertia — no hard-coded vehicle.
+
+### Trim, stability & performance
+- Reusable trim solver for longitudinal and coupled states, solving **normalized force/moment residuals** with α, β, control surfaces, throttle and optional flight-path angle as decision variables; compared nonlinear algorithms and convergence.
+- Performance posed as **constrained optimization** (fmincon SQP) with the equations of motion, control/aero/propulsion limits — best-rate climb, power-off best glide / max L/D, feasible operating points.
+- Velocity/altitude sweeps: required vs available thrust and power, specific excess power, range/endurance, stall and high-speed limits, turn performance, trim-control demand; optimal climb schedules to estimate **service and absolute ceilings**.
+- Linearized state-space models and eigenmodes: **short-period, phugoid, Dutch roll, roll subsidence, spiral**.
+
+### Control, pilot-in-the-loop & verification
+- PI/PID loops for speed, altitude, attitude and heading; multirotor attitude/altitude control with thrust allocation, rate limits, saturation and disturbances.
+- **HOTAS/joystick pilot-in-the-loop** environment: Python/pygame → Simulink S-functions → FlightGear / CesiumJS over UDP/WebSocket.
+- Verification via force/moment equilibrium, trim residuals, analytical checks, published reference data, **JSBSim comparisons**, parameter sweeps and repeatable diagnostic plots.
+
+## Key results
+
+| Check | Result |
+|---|---|
+| C172 cruise trim, 1,500 m, M 0.15 | normalized residual norm **1.16e-7** |
+| C172 service ceiling, 2,550 lb | **6,085 m** (19,963 ft) |
+| C172 absolute ceiling, 2,550 lb | **6,923 m** (22,714 ft) |
+
+> These are outputs of the configured model, not flight-test or certification results.
+
+## My contribution
+
+Framework architecture, the 6-DOF dynamics, trim and performance optimization, stability analysis, controller examples, the pilot-in-the-loop pipeline and the verification workflow — documented with assumptions, solver settings and known limitations in Git.

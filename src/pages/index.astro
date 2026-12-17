@@ -1,0 +1,300 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import AttitudeIndicator from '../components/AttitudeIndicator.astro';
+import MissionCard from '../components/MissionCard.astro';
+import { profile, readouts, stats, experience, education, publications, skills, moreWork } from '../data/profile';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const featured = projects.filter((p) => p.data.featured);
+const rest = projects.filter((p) => !p.data.featured);
+---
+
+<Base>
+  <!-- ═════════ HERO ═════════ -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <p class="label">// {profile.role} · M.S. Virginia Tech '26</p>
+        <h1>{profile.name}</h1>
+        <p class="headline mono">{profile.headline}</p>
+        <p class="tagline">{profile.tagline}</p>
+        <div class="cta">
+          <a class="btn primary" href="#missions">View projects</a>
+          <a class="btn" href={`mailto:${profile.email}`}>Get in touch</a>
+          <a class="btn" href={profile.links.github} target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href={profile.links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+          {profile.cv && <a class="btn" href={profile.cv} target="_blank" rel="noopener">CV (PDF)</a>}
+        </div>
+        <p class="loc mono">◉ {profile.location}</p>
+      </div>
+
+      <div class="hero-instr panel">
+        <div class="instr-head mono"><span>PFD · LIVE</span><span class="blink">●</span></div>
+        <AttitudeIndicator />
+        <dl class="readouts">
+          {
+            readouts.map((r) => (
+              <div>
+                <dt class="mono">{r.label}</dt>
+                <dd class="mono">{r.value}</dd>
+                <dd class="note">{r.note}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <p class="caveat">Readouts are results from my simulation models and studies, not flight-test data.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ STATS STRIP ═════════ -->
+  <section class="strip">
+    <div class="wrap strip-grid">
+      {
+        stats.map((s) => (
+          <div class="stat">
+            <span class="sv mono">{s.value}</span>
+            <span class="sl">{s.label}</span>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- ═════════ PROJECTS ═════════ -->
+  <section id="missions" class="section">
+    <div class="wrap">
+      <div class="section-head"><span class="label">01 / Missions</span><h2>Selected projects</h2><span class="rule"></span></div>
+      <div class="grid featured-grid">
+        {featured.map((p) => <MissionCard project={p} />)}
+      </div>
+      <div class="grid rest-grid">
+        {rest.map((p) => <MissionCard project={p} />)}
+      </div>
+
+      <div class="more panel">
+        <p class="label">Also worked on</p>
+        <ul>
+          {
+            moreWork.map((m) => (
+              <li>
+                <span class="mt">{m.title}</span>
+                <span class="mono mtags">{m.tags}</span>
+                <span class="mono mp">{m.period}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ EXPERIENCE ═════════ -->
+  <section id="log" class="section">
+    <div class="wrap">
+      <div class="section-head"><span class="label">02 / Flight log</span><h2>Experience</h2><span class="rule"></span></div>
+      <ol class="timeline">
+        {
+          experience.map((e) => (
+            <li>
+              <div class="t-meta mono">
+                <span>{e.period}</span>
+                <span class="t-place">{e.place}</span>
+              </div>
+              <div class="t-body">
+                <h3>
+                  {e.role} <span class="t-focus">— {e.focus}</span>
+                </h3>
+                <p class="t-org">{e.org}</p>
+                <ul>
+                  {e.points.map((pt) => <li>{pt}</li>)}
+                </ul>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- ═════════ RESEARCH ═════════ -->
+  <section id="research" class="section">
+    <div class="wrap">
+      <div class="section-head"><span class="label">03 / Research output</span><h2>Publications & talks</h2><span class="rule"></span></div>
+      <div class="pubs">
+        {
+          publications.map((p) => (
+            <article class="pub panel">
+              <span class="label">{p.kind}</span>
+              <p>{p.citation}</p>
+              {p.url && <a class="mono" href={p.url} target="_blank" rel="noopener">Read →</a>}
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ ABOUT + SKILLS ═════════ -->
+  <section id="about" class="section">
+    <div class="wrap">
+      <div class="section-head"><span class="label">04 / Systems check</span><h2>About & skills</h2><span class="rule"></span></div>
+      <div class="about-grid">
+        <div class="about-text">
+          {profile.about.map((p) => <p>{p}</p>)}
+          <div class="edu">
+            {
+              education.map((e) => (
+                <div class="edu-row">
+                  <div>
+                    <strong>{e.school}</strong>
+                    <span class="muted"> — {e.degree}</span>
+                  </div>
+                  <span class="mono edu-d">{e.detail} · {e.period}</span>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+        <div class="skills">
+          {
+            skills.map((s) => (
+              <div class="skill panel">
+                <div class="skill-head">
+                  <span class="mono sys">{s.system}</span>
+                  <span class="mono ok">GO</span>
+                </div>
+                <h3>{s.title}</h3>
+                <div class="skill-items">{s.items.map((i) => <span class="tag">{i}</span>)}</div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ CONTACT ═════════ -->
+  <section id="contact" class="section contact">
+    <div class="wrap">
+      <div class="contact-box panel">
+        <span class="label">05 / Comms open</span>
+        <h2>Let’s talk flight vehicles.</h2>
+        <p>
+          I’m looking for roles in flight dynamics, controls, simulation, aero modeling and test — and I’m open to U.S.
+          relocation.
+        </p>
+        <div class="cta">
+          <a class="btn primary" href={`mailto:${profile.email}`}>{profile.email}</a>
+          <a class="btn" href={profile.links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href={profile.links.github} target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* hero */
+  .hero { padding: 72px 0 56px; }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; }
+  h1 { font-size: clamp(40px, 6vw, 68px); font-weight: 700; margin: 14px 0 8px; letter-spacing: -0.03em; }
+  .headline { color: var(--hud); font-size: 14px; letter-spacing: 0.06em; margin: 0 0 18px; }
+  .tagline { font-size: 19px; color: var(--muted); max-width: 36ch; margin: 0 0 28px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+  .loc { margin-top: 26px; font-size: 12.5px; color: var(--dim); }
+
+  .hero-instr { padding: 18px 18px 14px; }
+  .instr-head { display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 0.14em; color: var(--dim); margin-bottom: 8px; }
+  .blink { color: var(--hud); animation: blink 1.6s infinite; }
+  @keyframes blink { 50% { opacity: 0.2; } }
+  @media (prefers-reduced-motion: reduce) { .blink { animation: none; } }
+  .readouts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0 8px; }
+  .readouts div { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: rgba(0, 0, 0, 0.18); }
+  .readouts dt { font-size: 10.5px; letter-spacing: 0.14em; color: var(--dim); }
+  .readouts dd { margin: 0; }
+  .readouts dd.mono { color: var(--hud); font-size: 17px; font-weight: 600; }
+  .readouts .note { font-size: 11.5px; color: var(--muted); }
+  .caveat { font-size: 11.5px; color: var(--dim); margin: 6px 2px 0; }
+
+  /* stats strip */
+  .strip { border-block: 1px solid var(--line); background: rgba(14, 22, 32, 0.6); }
+  .strip-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .stat { padding: 26px 18px; display: grid; gap: 4px; border-left: 1px solid var(--line); }
+  .stat:first-child { border-left: 0; }
+  .sv { font-size: 30px; font-weight: 600; color: var(--text); }
+  .sl { color: var(--muted); font-size: 13.5px; }
+
+  /* projects */
+  .grid { display: grid; gap: 18px; }
+  .featured-grid { grid-template-columns: repeat(3, 1fr); margin-bottom: 18px; }
+  .rest-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .more { margin-top: 28px; padding: 22px 24px; }
+  .more ul { list-style: none; padding: 0; margin: 12px 0 0; }
+  .more li { display: grid; grid-template-columns: 1fr auto auto; gap: 18px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
+  .more li:first-child { border-top: 0; }
+  .mtags { color: var(--muted); font-size: 12px; }
+  .mp { color: var(--dim); font-size: 12px; min-width: 7ch; text-align: right; }
+
+  /* timeline */
+  .timeline { list-style: none; padding: 0; margin: 0; position: relative; }
+  .timeline::before { content: ''; position: absolute; left: 190px; top: 6px; bottom: 6px; width: 1px; background: var(--line-2); }
+  .timeline > li { display: grid; grid-template-columns: 190px 1fr; gap: 36px; padding: 0 0 34px; position: relative; }
+  .timeline > li::before {
+    content: ''; position: absolute; left: 186px; top: 7px; width: 9px; height: 9px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--hud);
+  }
+  .t-meta { display: grid; font-size: 12.5px; color: var(--hud); align-content: start; text-align: right; padding-right: 10px; }
+  .t-place { color: var(--dim); }
+  .t-body h3 { font-size: 18px; margin-bottom: 2px; }
+  .t-focus { color: var(--muted); font-weight: 400; }
+  .t-org { margin: 0 0 8px; color: var(--muted); font-size: 14px; }
+  .t-body ul { margin: 0; padding-left: 18px; color: #c3d1dd; font-size: 14.5px; }
+  .t-body li { margin: 3px 0; }
+
+  /* pubs */
+  .pubs { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .pub { padding: 22px 24px; }
+  .pub p { margin: 10px 0; }
+
+  /* about */
+  .about-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px; }
+  .about-text p { color: #c3d1dd; margin: 0 0 16px; }
+  .edu { margin-top: 26px; display: grid; gap: 12px; }
+  .edu-row { display: grid; gap: 2px; padding: 12px 14px; border-left: 2px solid var(--hud-dim); background: rgba(14, 22, 32, 0.6); }
+  .muted { color: var(--muted); }
+  .edu-d { font-size: 12px; color: var(--hud); }
+  .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .skill { padding: 16px 16px 18px; }
+  .skill:last-child { grid-column: span 2; }
+  .skill-head { display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 0.12em; }
+  .sys { color: var(--dim); }
+  .ok { color: var(--hud); }
+  .skill h3 { font-size: 16px; margin: 6px 0 12px; }
+  .skill-items { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  /* contact */
+  .contact-box { padding: 44px; text-align: center; background: radial-gradient(600px 200px at 50% 0%, rgba(61, 245, 167, 0.08), transparent), var(--panel); }
+  .contact-box h2 { font-size: clamp(28px, 4vw, 40px); margin-top: 10px; }
+  .contact-box p { color: var(--muted); max-width: 56ch; margin: 0 auto 26px; }
+  .contact-box .cta { justify-content: center; }
+
+  @media (max-width: 960px) {
+    .hero-grid, .about-grid { grid-template-columns: 1fr; }
+    .featured-grid { grid-template-columns: 1fr; }
+    .pubs { grid-template-columns: 1fr; }
+    .strip-grid { grid-template-columns: 1fr 1fr; }
+    .stat:nth-child(3) { border-left: 0; }
+  }
+  @media (max-width: 640px) {
+    .timeline::before, .timeline > li::before { display: none; }
+    .timeline > li { grid-template-columns: 1fr; gap: 4px; }
+    .t-meta { text-align: left; grid-template-columns: auto auto; justify-content: start; gap: 12px; }
+    .skills { grid-template-columns: 1fr; }
+    .skill:last-child { grid-column: auto; }
+    .more li { grid-template-columns: 1fr; gap: 2px; }
+    .mp { text-align: left; }
+    .contact-box { padding: 28px 20px; }
+  }
+</style>

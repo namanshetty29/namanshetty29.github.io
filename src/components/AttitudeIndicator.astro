@@ -1,0 +1,146 @@
+---
+// Animated attitude indicator (artificial horizon).
+// Drifts gently on its own; follows the pointer when hovered. Static if the user prefers reduced motion.
+const PX_PER_DEG = 4;
+const ladder = [-30, -25, -20, -15, -10, -5, 5, 10, 15, 20, 25, 30];
+const rollTicks = [-60, -45, -30, -20, -10, 0, 10, 20, 30, 45, 60];
+---
+
+<figure class="adi" aria-label="Animated attitude indicator">
+  <svg viewBox="-160 -160 320 320" role="img" aria-hidden="true">
+    <defs>
+      <clipPath id="adi-clip"><circle r="132" /></clipPath>
+      <linearGradient id="adi-sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0d2238" />
+        <stop offset="1" stop-color="#21507a" />
+      </linearGradient>
+      <linearGradient id="adi-ground" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#5a3d26" />
+        <stop offset="1" stop-color="#2a1b10" />
+      </linearGradient>
+    </defs>
+
+    <g clip-path="url(#adi-clip)">
+      <g id="adi-horizon">
+        <rect x="-400" y="-400" width="800" height="400" fill="url(#adi-sky)" />
+        <rect x="-400" y="0" width="800" height="400" fill="url(#adi-ground)" />
+        <line x1="-400" x2="400" y1="0" y2="0" stroke="#e8f3ff" stroke-width="1.6" />
+        {
+          ladder.map((d) => {
+            const y = -d * PX_PER_DEG;
+            const w = d % 10 === 0 ? 34 : 16;
+            return (
+              <g>
+                <line x1={-w} x2={w} y1={y} y2={y} stroke="#e8f3ff" stroke-width="1.2" opacity="0.85" />
+                {d % 10 === 0 && (
+                  <>
+                    <text x={-w - 6} y={y + 3.5} text-anchor="end" class="ladder-txt">{Math.abs(d)}</text>
+                    <text x={w + 6} y={y + 3.5} text-anchor="start" class="ladder-txt">{Math.abs(d)}</text>
+                  </>
+                )}
+              </g>
+            );
+          })
+        }
+      </g>
+    </g>
+
+    <!-- roll scale (fixed) -->
+    <g class="roll-scale">
+      <path d="M -127.3 -73.5 A 147 147 0 0 1 127.3 -73.5" fill="none" stroke="#3df5a7" stroke-opacity="0.35" />
+      {
+        rollTicks.map((a) => {
+          const len = a % 30 === 0 ? 12 : 7;
+          return (
+            <line
+              x1="0" x2="0" y1={-147} y2={-147 + len}
+              transform={`rotate(${a})`}
+              stroke="#3df5a7" stroke-width={a === 0 ? 2 : 1.3}
+            />
+          );
+        })
+      }
+    </g>
+    <!-- roll pointer (moves with bank) -->
+    <g id="adi-roll-ptr"><path d="M 0 -133 L -7 -121 L 7 -121 Z" fill="#3df5a7" /></g>
+
+    <!-- bezel -->
+    <circle r="132" fill="none" stroke="#2a3c4e" stroke-width="2" />
+    <circle r="155" fill="none" stroke="#1d2b39" stroke-width="1" />
+
+    <!-- fixed aircraft symbol -->
+    <g class="ac" stroke="#ffb547" stroke-width="4" stroke-linecap="round" fill="none">
+      <path d="M -78 0 H -30 L -18 12" />
+      <path d="M 78 0 H 30 L 18 12" />
+      <circle r="3" fill="#ffb547" stroke="none" />
+    </g>
+  </svg>
+
+  <figcaption class="adi-read mono">
+    <span>PITCH <b id="adi-p">+0.0°</b></span>
+    <span>ROLL <b id="adi-r">+0.0°</b></span>
+    <span>HDG <b id="adi-h">045</b></span>
+  </figcaption>
+</figure>
+
+<script>
+  const PX = 4;
+  const horizon = document.getElementById('adi-horizon');
+  const ptr = document.getElementById('adi-roll-ptr');
+  const outP = document.getElementById('adi-p');
+  const outR = document.getElementById('adi-r');
+  const outH = document.getElementById('adi-h');
+  const host = document.querySelector('.adi');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let pitch = 3, roll = -8, hdg = 45;
+  let target: { p: number; r: number } | null = null;
+  const fmt = (v: number) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(1) + '°';
+
+  function draw() {
+    horizon?.setAttribute('transform', `rotate(${-roll}) translate(0 ${pitch * PX})`);
+    ptr?.setAttribute('transform', `rotate(${-roll})`);
+    if (outP) outP.textContent = fmt(pitch);
+    if (outR) outR.textContent = fmt(roll);
+    if (outH) outH.textContent = String(Math.round(((hdg % 360) + 360) % 360)).padStart(3, '0');
+  }
+
+  if (reduce) {
+    draw();
+  } else {
+    host?.addEventListener('pointermove', (e) => {
+      const b = (host as HTMLElement).getBoundingClientRect();
+      const x = ((e as PointerEvent).clientX - b.left) / b.width - 0.5;
+      const y = ((e as PointerEvent).clientY - b.top) / b.height - 0.5;
+      target = { p: -y * 40, r: x * 70 };
+    });
+    host?.addEventListener('pointerleave', () => (target = null));
+
+    let last = performance.now();
+    const t0 = last;
+    const tick = (now: number) => {
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      const t = (now - t0) / 1000;
+      const goal = target ?? {
+        p: 4 * Math.sin(t * 0.37) + 1.5 * Math.sin(t * 0.91),
+        r: 14 * Math.sin(t * 0.23) + 3 * Math.sin(t * 0.71),
+      };
+      const k = 1 - Math.exp(-dt * 3); // first-order lag, ~0.33 s time constant
+      pitch += (goal.p - pitch) * k;
+      roll += (goal.r - roll) * k;
+      hdg += roll * 0.08 * dt * 10; // coordinated-turn-ish heading drift
+      draw();
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+</script>
+
+<style>
+  .adi { margin: 0; display: grid; gap: 14px; justify-items: center; }
+  svg { width: min(100%, 360px); height: auto; filter: drop-shadow(0 0 40px rgba(61, 245, 167, 0.08)); cursor: crosshair; }
+  :global(.ladder-txt) { fill: #e8f3ff; font: 600 10px var(--mono); opacity: 0.85; }
+  .adi-read { display: flex; gap: 18px; font-size: 12px; color: var(--muted); letter-spacing: 0.08em; }
+  .adi-read b { color: var(--hud); font-weight: 600; display: inline-block; min-width: 6ch; }
+</style>

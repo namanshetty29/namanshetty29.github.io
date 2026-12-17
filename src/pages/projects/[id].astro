@@ -1,0 +1,143 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import FigureSlot from '../../components/FigureSlot.astro';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return projects.map((project, i) => ({
+    params: { id: project.id },
+    props: { project, prev: projects[i - 1], next: projects[i + 1] },
+  }));
+}
+
+const { project, prev, next } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const statusText = { complete: 'Complete', 'in-progress': 'In progress', exploratory: 'Exploratory' }[d.status];
+---
+
+<Base title={d.title} description={d.short}>
+  <article class="wrap cs">
+    <a class="back mono" href={`${base}/#missions`}>← All projects</a>
+
+    <header class="cs-head">
+      <div class="cs-top">
+        <span class="mono code">MSN-{d.code}</span>
+        <span class:list={['status', d.status]}>{statusText}</span>
+      </div>
+      <h1>{d.title}</h1>
+      <p class="lede">{d.short}</p>
+      <dl class="facts">
+        <div><dt class="mono">Period</dt><dd>{d.period}</dd></div>
+        <div><dt class="mono">Context</dt><dd>{d.context}</dd></div>
+      </dl>
+      <div class="tags">{d.tags.map((t) => <span class="tag">{t}</span>)}</div>
+      {
+        d.links.length > 0 && (
+          <div class="links">
+            {d.links.map((l) => (
+              <a class="btn" href={l.url} target="_blank" rel="noopener">
+                {l.label} ↗
+              </a>
+            ))}
+          </div>
+        )
+      }
+    </header>
+
+    {
+      d.metrics.length > 0 && (
+        <section class="metrics">
+          {d.metrics.map((m) => (
+            <div class="m panel">
+              <span class="mv mono">{m.value}</span>
+              <span class="ml">{m.label}</span>
+              {m.note && <span class="mn">{m.note}</span>}
+            </div>
+          ))}
+        </section>
+      )
+    }
+
+    <div class="body-grid">
+      <div class="prose">
+        <Content />
+      </div>
+      {
+        d.figures.length > 0 && (
+          <aside class="figs">
+            <p class="label">Evidence</p>
+            {d.figures.map((f, i) => (
+              <FigureSlot caption={f.caption} src={f.src} alt={f.alt} index={i + 1} />
+            ))}
+          </aside>
+        )
+      }
+    </div>
+
+    <nav class="pn" aria-label="More projects">
+      {prev ? <a href={`${base}/projects/${prev.id}/`}><span class="mono">← MSN-{prev.data.code}</span>{prev.data.title}</a> : <span />}
+      {next ? <a class="r" href={`${base}/projects/${next.id}/`}><span class="mono">MSN-{next.data.code} →</span>{next.data.title}</a> : <span />}
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .cs { padding-top: 40px; }
+  .back { font-size: 13px; color: var(--muted); }
+  .cs-head { margin: 26px 0 34px; max-width: 860px; }
+  .cs-top { display: flex; gap: 18px; align-items: center; }
+  .code { color: var(--dim); font-size: 13px; letter-spacing: 0.1em; }
+  h1 { font-size: clamp(32px, 4.6vw, 50px); margin: 14px 0 12px; letter-spacing: -0.02em; }
+  .lede { font-size: 19px; color: var(--muted); margin: 0 0 22px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 0 0 18px; }
+  .facts dt { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--hud); }
+  .facts dd { margin: 2px 0 0; font-size: 14.5px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+
+  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 44px; }
+  .m { padding: 16px 18px; display: grid; gap: 2px; }
+  .mv { font-size: 24px; color: var(--hud); font-weight: 600; }
+  .ml { font-size: 13.5px; }
+  .mn { font-size: 12px; color: var(--dim); }
+
+  .body-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 48px; align-items: start; }
+  .figs { display: grid; gap: 22px; position: sticky; top: 86px; }
+
+  .prose { max-width: 72ch; color: #c9d6e1; font-size: 16.5px; }
+  .prose :global(h2) {
+    font-size: 15px; font-family: var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--hud);
+    margin: 40px 0 12px; padding-top: 18px; border-top: 1px solid var(--line);
+  }
+  .prose :global(h2:first-child) { margin-top: 0; border-top: 0; padding-top: 0; }
+  .prose :global(h3) { font-size: 18px; color: var(--text); margin: 26px 0 8px; }
+  .prose :global(p) { margin: 0 0 14px; }
+  .prose :global(ul), .prose :global(ol) { padding-left: 20px; margin: 0 0 16px; }
+  .prose :global(li) { margin: 5px 0; }
+  .prose :global(strong) { color: var(--text); }
+  .prose :global(code) { font-family: var(--mono); font-size: 0.88em; background: var(--panel-2); padding: 1px 6px; border-radius: 4px; border: 1px solid var(--line); }
+  .prose :global(blockquote) {
+    margin: 18px 0; padding: 12px 16px; border-left: 3px solid var(--amber); background: rgba(255, 181, 71, 0.06);
+    border-radius: 0 8px 8px 0; color: #e6d7bd; font-size: 15px;
+  }
+  .prose :global(blockquote p) { margin: 0; }
+  .prose :global(table) { border-collapse: collapse; width: 100%; margin: 8px 0 18px; font-size: 14.5px; }
+  .prose :global(th), .prose :global(td) { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+  .prose :global(th) { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--hud); background: var(--panel); }
+
+  .pn { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 64px 0 20px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .pn a { display: grid; gap: 4px; color: var(--text); padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius); }
+  .pn a:hover { border-color: var(--hud-dim); text-decoration: none; }
+  .pn a span { font-size: 12px; color: var(--hud); }
+  .pn .r { text-align: right; }
+
+  @media (max-width: 960px) {
+    .body-grid { grid-template-columns: 1fr; }
+    .figs { position: static; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .figs .label { grid-column: 1 / -1; }
+  }
+  @media (max-width: 560px) { .pn { grid-template-columns: 1fr; } .pn .r { text-align: left; } }
+</style>
