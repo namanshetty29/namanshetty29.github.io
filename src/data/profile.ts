@@ -171,8 +171,8 @@ export const skills = [
 export const offDuty = [
   {
     kicker: 'Leadership',
-    title: 'Starting a technical fest from scratch',
-    text: 'AeroMania wasn’t an established event when it began. There was no name, no logo, no past editions and no sponsors to call. Getting it off the ground at R.V. College of Engineering meant working through everything from the start: permissions, a name and logo, putting a team together, and finding companies willing to back something new. For the 2023 edition, a core team of about 15 students shared the planning, budget and logistics, and together we raised roughly $30K in sponsorship for a fest nobody had heard of yet. It taught me a lot about earning people’s trust before you have a track record.',
+    title: 'Being part of how a tradition began',
+    text: 'AeroMania is a technical fest at R.V. College of Engineering, and I was lucky to be part of it right from the start. Helping something new take shape is a different feeling from joining an event that already exists, and that is what made it special for me. For the 2023 edition, a core team of about 15 students shared the planning, budget and logistics, and together we raised roughly $30K in sponsorship. It has kept running since and become a tradition in the department, which is the part I’m happiest about.',
     link: { label: 'AeroMania on Instagram', url: 'https://www.instagram.com/aeromania_rvce/' },
     img: '/img/aeromania-team.webp',
     alt: 'Large group photo of the AeroMania organizing team outdoors, with Naman seated in the centre front',
