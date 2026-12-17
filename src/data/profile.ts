@@ -7,11 +7,11 @@ export const profile = {
   role: 'Aerospace Engineer',
   headline: 'Flight dynamics · Controls · Simulation · Test',
   tagline:
-    'I love the whole journey of a flying thing: from equations on a whiteboard, to a model that flies on screen, to hardware I can hold, shake and test.',
+    'I model, simulate, control and test flight vehicles, from first-principles equations of motion to instrumented hardware.',
   about: [
-    'I’m happiest when I understand why something flies, and happier still when I get to build it and check. That curiosity took me from aerospace engineering at R.V. College of Engineering in Bengaluru to an M.S. at Virginia Tech, and through labs where the work ranged from satellites to shaker tables.',
-    'The project I’m proudest of is a flight-simulation framework built from first principles: one set of equations that can fly a Cessna 172, an F-16, a Boeing 737 and a quadrotor. It trims, optimizes and linearizes, and then lets you sit down with rudder pedals and fly what you modeled. Around it sit the other things I’ve come to love: aerodynamic modeling, nonlinear control, vibration testing, UAV hardware, CO₂ test rigs and a little CubeSat thermal work.',
-    'What ties it all together is the loop: physics, then a model, then hardware, then the honest comparison between them. That last step is my favourite. It is where a model either earns your trust or teaches you something new.',
+    'Aerospace engineer with an M.S. from Virginia Tech (2026) and a B.E. from R.V. College of Engineering, Bengaluru. My work centres on flight dynamics, controls and simulation, backed by hands-on test experience.',
+    'My main project is an aircraft-agnostic, nonlinear 6-DOF simulation framework: one architecture that flies a Cessna 172, F-16, Boeing 737 and a quadrotor, with constrained trim, performance optimization, stability analysis and pilot-in-the-loop visualization. I have also worked on aerodynamic modeling (OpenVSP/VSPAERO, ANSYS Fluent), nonlinear flight control, vibration testing and fatigue, UAV hardware integration, transcritical CO₂ test rigs and CubeSat thermal analysis.',
+    'I work best on problems that run the full loop from physics to model to hardware to test, and I put particular weight on the last step: checking models honestly against reference data.',
   ],
   location: 'Blacksburg, VA · Open to U.S. relocation',
   email: 'namanshetty29@vt.edu',
