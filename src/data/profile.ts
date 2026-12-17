@@ -169,25 +169,25 @@ export const skills = [
 export const offDuty = [
   {
     kicker: 'Leadership · Founder',
-    title: 'Starting AeroMania from scratch',
-    text: 'I started AeroMania, the aerospace technical fest at R.V. College of Engineering, from nothing: getting permissions, naming it, designing the logo, building and managing the organizing team, and running sponsorship. As core coordinator for AeroMania 2023, I led a core team of about 15 students through planning, budget and logistics, with roughly $30K raised in sponsorship.',
+    title: 'Building a technical fest from the ground up',
+    text: 'AeroMania was not an established event. There was no name, no logo, no past editions, no reputation and no sponsor list to call. I started it from zero at R.V. College of Engineering: getting the permissions, naming it, designing the logo, recruiting and managing the organizing team, and building the industry connections needed to fund it. For the 2023 edition I led a core team of about 15 students through planning, budget and logistics, and we raised roughly $30K in sponsorship for a fest nobody had heard of yet.',
     link: { label: 'AeroMania on Instagram', url: 'https://www.instagram.com/aeromania_rvce/' },
     img: '/img/aeromania-team.webp',
     alt: 'Large group photo of the AeroMania organizing team outdoors, with Naman seated in the centre front',
     caption: 'With the AeroMania organizing team. I’m front and centre.',
   },
   {
-    kicker: 'Hands-on',
-    title: 'Drone workshop',
-    text: 'Building quadcopters by hand: frames, motors, ESCs, wiring and flight controllers laid out on the bench. The same hands-on habit runs through the three UAV prototypes I built at CDX Aerospace.',
-    img: '/img/drone-workshop.webp',
-    alt: 'Naman holding a quadcopter at a drone workshop, with parts and other participants on a table behind him',
-    caption: 'Drone workshop, with a quadcopter build.',
+    kicker: 'Hobby',
+    title: 'Building drones',
+    text: 'Outside of work I build quadcopters by hand: frames, motors, ESCs, wiring and flight controllers. The same hands-on habit runs through the three UAV prototypes I built at CDX Aerospace.',
+    img: '/img/drone-build.webp',
+    alt: 'Naman holding a hand-built quadcopter, with drone parts on a table behind him',
+    caption: 'With one of my quadcopter builds.',
   },
 ];
 
 // Hobbies / interests: shown as chips in "Beyond the lab" when the list is not empty.
-export const hobbies: string[] = [];
+export const hobbies: string[] = ['Building drones'];
 
 // Smaller pieces of work listed under the main mission cards.
 export const moreWork = [
