@@ -179,9 +179,9 @@ export const offDuty = [
     caption: 'The AeroMania organizing team, the people who made it happen.',
   },
   {
-    kicker: 'Hobby',
-    title: 'Building drones',
-    text: 'Outside of work I build quadcopters by hand: frames, motors, ESCs, wiring and flight controllers. The same hands-on habit runs through the three UAV prototypes I built at CDX Aerospace.',
+    kicker: 'Hands-on',
+    title: 'Building drones, fixing everything else',
+    text: 'Outside of work I build quadcopters by hand: frames, motors, ESCs, wiring and flight controllers. The habit doesn’t stop there. A leaking tap, a light that won’t switch on, a loose wire or a small appliance that needs some soldering: I would rather open it up and fix it myself than call someone. I like living like an engineer, not just working as one.',
     img: '/img/drone-build.webp',
     alt: 'Naman holding a hand-built quadcopter, with drone parts on a table behind him',
     caption: 'With one of my quadcopter builds.',
@@ -189,7 +189,18 @@ export const offDuty = [
 ];
 
 // Hobbies / interests: shown as chips in "Beyond the lab" when the list is not empty.
-export const hobbies: string[] = ['Building drones'];
+export const hobbies: string[] = [
+  'Building drones',
+  'Home repairs: plumbing & wiring',
+  'Soldering small electronics',
+  'Long drives',
+  'Hiking',
+  'Local history wherever I travel',
+];
+
+// Short personality note shown above the hobby chips.
+export const offDutyNote =
+  'Away from the desk I like being on the move: long drives, hikes, and learning the local history of wherever I travel. I enjoy good company too, and I’m usually happy to be the friend who turns up with a toolkit.';
 
 // Smaller pieces of work listed under the main mission cards.
 export const moreWork = [

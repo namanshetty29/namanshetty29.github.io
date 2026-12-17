@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import BlueprintAircraft from '../components/BlueprintAircraft.astro';
 import MissionCard from '../components/MissionCard.astro';
-import { profile, readouts, stats, experience, education, publications, skills, moreWork, offDuty, hobbies } from '../data/profile';
+import { profile, readouts, stats, experience, education, publications, skills, moreWork, offDuty, hobbies, offDutyNote } from '../data/profile';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
@@ -211,7 +211,8 @@ const rest = projects.filter((p) => !p.data.featured);
       {
         hobbies.length > 0 && (
           <div class="hobbies">
-            <span class="label">Hobbies</span>
+            <span class="label">Off the clock</span>
+            <p class="od-note">{offDutyNote}</p>
             <div class="hobby-list">{hobbies.map((h) => <span class="tag">{h}</span>)}</div>
           </div>
         )
@@ -325,6 +326,7 @@ const rest = projects.filter((p) => !p.data.featured);
   .od-body p { margin: 0; color: var(--muted); font-size: 14.5px; }
   .od-link { display: inline-block; margin-top: 12px; font-size: 13px; }
   .hobbies { margin-top: 26px; display: grid; gap: 10px; }
+  .od-note { margin: 0; max-width: 70ch; color: var(--muted); font-size: 15.5px; }
   .hobby-list { display: flex; flex-wrap: wrap; gap: 8px; }
   .hobby-list .tag { font-size: 13px; padding: 5px 11px; color: var(--text); }
 
