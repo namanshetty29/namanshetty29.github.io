@@ -2,8 +2,7 @@
 order: 5
 code: "05"
 title: UAV Prototypes — Design, PX4 Integration & Ground Test
-short: "Three drones, from sketch to spinning props: designed in CAD, integrated with PX4 and ground-tested, with Simulink models to explain what the hardware was actually doing."
-resume: "Three UAV prototypes taken from CAD to integrated, ground-tested hardware, with Simulink models used to troubleshoot what the hardware did."
+short: "Three UAV prototypes taken from CAD to integrated, ground-tested hardware, with Simulink models used to troubleshoot what the hardware did."
 period: Jun 2021 – Sep 2022
 context: UAV Development Intern — CDX Aerospace
 status: complete

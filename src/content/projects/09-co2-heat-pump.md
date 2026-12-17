@@ -2,8 +2,7 @@
 order: 9
 code: "09"
 title: Transcritical CO₂ Heat-Pump & Chiller Test Rigs
-short: "From cycle calculations on paper to hardware humming in the lab: helping build and commission a 140 kW transcritical CO₂ heat pump."
-resume: "Helped build and commission a 140 kW transcritical CO₂ heat pump — from cycle calculations to fabricated, instrumented, running hardware."
+short: "Helped build and commission a 140 kW transcritical CO₂ heat pump — from cycle calculations to fabricated, instrumented, running hardware."
 period: Aug 2023 – Jul 2024
 context: Project Assistant — Indian Institute of Science (IISc), Bengaluru
 status: complete

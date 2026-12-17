@@ -2,8 +2,7 @@
 order: 8
 code: "08"
 title: 2U CubeSat Thermal Subsystem
-short: "Keeping a student satellite comfortable in orbit: transient thermal models through sunlight and eclipse, and the trade between passive and active temperature control."
-resume: "Transient orbital thermal models for a student nanosatellite — solar, albedo and Earth-IR loads through eclipse, and passive vs active control trades."
+short: "Transient orbital thermal models for a student nanosatellite — solar, albedo and Earth-IR loads through eclipse, and passive vs active control trades."
 period: May 2020 – Jun 2023
 context: Thermal Subsystem Engineer — Team Antariksh, R.V. College of Engineering
 status: complete

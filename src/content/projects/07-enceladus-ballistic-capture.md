@@ -2,8 +2,7 @@
 order: 7
 code: "07"
 title: Ballistic Capture & Trajectory Optimization for Enceladus
-short: "Reaching Saturn’s icy moon on less fuel: weak-stability-boundary transfers and ballistic capture, from a co-authored AIAA SciTech 2026 paper."
-resume: "Weak-stability-boundary transfers and ballistic capture for Enceladus exploration — co-authored AIAA SciTech 2026 paper."
+short: "Weak-stability-boundary transfers and ballistic capture for Enceladus exploration — co-authored AIAA SciTech 2026 paper."
 period: 2025 – 2026
 context: Spacecraft mission-analysis research
 status: complete
