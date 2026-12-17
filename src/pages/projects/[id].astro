@@ -21,13 +21,13 @@ const statusText = { complete: 'Complete', 'in-progress': 'In progress', explora
 <Base title={d.title} description={d.short}>
   <article class="wrap cs">
     <div class="backs">
-      <a class="back mono fly" href={`${base}/`}>✈ Take off again (back to map)</a>
-      <a class="back mono" href={`${base}/overview/#missions`}>All projects</a>
+      <a class="back mono" href={`${base}/#projects`}>← All projects</a>
+      <a class="back mono fly" href={`${base}/fly/`}>✈ Back to the map</a>
     </div>
 
     <header class="cs-head">
       <div class="cs-top">
-        <span class="mono code">MSN-{d.code}</span>
+        <span class="mono code">DWG {d.code}</span>
         <span class:list={['status', d.status]}>{statusText}</span>
       </div>
       <h1>{d.title}</h1>
@@ -81,8 +81,8 @@ const statusText = { complete: 'Complete', 'in-progress': 'In progress', explora
     </div>
 
     <nav class="pn" aria-label="More projects">
-      {prev ? <a href={`${base}/projects/${prev.id}/`}><span class="mono">← MSN-{prev.data.code}</span>{prev.data.title}</a> : <span />}
-      {next ? <a class="r" href={`${base}/projects/${next.id}/`}><span class="mono">MSN-{next.data.code} →</span>{next.data.title}</a> : <span />}
+      {prev ? <a href={`${base}/projects/${prev.id}/`}><span class="mono">← DWG {prev.data.code}</span>{prev.data.title}</a> : <span />}
+      {next ? <a class="r" href={`${base}/projects/${next.id}/`}><span class="mono">DWG {next.data.code} →</span>{next.data.title}</a> : <span />}
     </nav>
   </article>
 </Base>
@@ -95,7 +95,7 @@ const statusText = { complete: 'Complete', 'in-progress': 'In progress', explora
   .cs-head { margin: 26px 0 34px; max-width: 860px; }
   .cs-top { display: flex; gap: 18px; align-items: center; }
   .code { color: var(--dim); font-size: 13px; letter-spacing: 0.1em; }
-  h1 { font-size: clamp(32px, 4.6vw, 50px); margin: 14px 0 12px; letter-spacing: -0.02em; }
+  h1 { font-size: clamp(38px, 5.4vw, 64px); margin: 14px 0 12px; line-height: 0.98; }
   .lede { font-size: 19px; color: var(--muted); margin: 0 0 22px; }
   .facts { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 0 0 18px; }
   .facts dt { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--hud); }
@@ -105,14 +105,14 @@ const statusText = { complete: 'Complete', 'in-progress': 'In progress', explora
 
   .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 44px; }
   .m { padding: 16px 18px; display: grid; gap: 2px; }
-  .mv { font-size: 24px; color: var(--hud); font-weight: 600; }
+  .mv { font-family: var(--draft); font-size: 34px; line-height: 1.1; color: #fff; font-weight: 600; }
   .ml { font-size: 13.5px; }
   .mn { font-size: 12px; color: var(--dim); }
 
   .body-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 48px; align-items: start; }
   .figs { display: grid; gap: 22px; position: sticky; top: 86px; }
 
-  .prose { max-width: 72ch; color: #c9d6e1; font-size: 16.5px; }
+  .prose { max-width: 72ch; color: #dbe7f6; font-size: 16.5px; }
   .prose :global(h2) {
     font-size: 15px; font-family: var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--hud);
     margin: 40px 0 12px; padding-top: 18px; border-top: 1px solid var(--line);
@@ -125,8 +125,8 @@ const statusText = { complete: 'Complete', 'in-progress': 'In progress', explora
   .prose :global(strong) { color: var(--text); }
   .prose :global(code) { font-family: var(--mono); font-size: 0.88em; background: var(--panel-2); padding: 1px 6px; border-radius: 4px; border: 1px solid var(--line); }
   .prose :global(blockquote) {
-    margin: 18px 0; padding: 12px 16px; border-left: 3px solid var(--amber); background: rgba(255, 181, 71, 0.06);
-    border-radius: 0 8px 8px 0; color: #e6d7bd; font-size: 15px;
+    margin: 18px 0; padding: 12px 16px; border-left: 3px solid var(--amber); background: rgba(255, 213, 107, 0.08);
+    border-radius: 0; color: #fbeec6; font-size: 15px;
   }
   .prose :global(blockquote p) { margin: 0; }
   .prose :global(table) { border-collapse: collapse; width: 100%; margin: 8px 0 18px; font-size: 14.5px; }

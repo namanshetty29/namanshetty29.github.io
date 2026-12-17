@@ -1,0 +1,116 @@
+---
+// Plan-view technical drawing of a high-wing GA aircraft (C172 layout) annotated
+// like a 6-DOF model sheet. Lines "ink in" on load; static if reduced motion.
+---
+
+<figure class="bp" aria-label="Technical drawing of a high-wing aircraft with body axes and model callouts">
+  <svg viewBox="0 0 560 470" role="img" aria-hidden="true">
+    <defs>
+      <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#fff" />
+      </marker>
+      <marker id="tick" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+        <path d="M2,8 L8,2" stroke="#fff" stroke-width="1.4" />
+      </marker>
+    </defs>
+
+    <g transform="translate(20,0)">
+      <!-- centreline (dash-dot) -->
+      <line class="cl" x1="260" y1="22" x2="260" y2="350" />
+
+      <!-- airframe -->
+      <path class="ink" pathLength="1" d="M260,58 C274,60 282,78 284,104 L284,200 L270,318 L250,318 L236,200 L236,104 C238,78 246,60 260,58 Z" />
+      <path class="ink" pathLength="1" d="M40,150 L236,140 L284,140 L480,150 L478,188 L284,184 L236,184 L42,188 Z" />
+      <path class="ink thin" pathLength="1" d="M70,186 L150,184 L150,176 L70,178 Z M450,186 L370,184 L370,176 L450,178 Z" />
+      <path class="ink" pathLength="1" d="M182,300 L236,296 L284,296 L338,300 L336,326 L284,322 L236,322 L184,326 Z" />
+      <path class="ink thin" pathLength="1" d="M200,324 L320,324" />
+      <line class="ink" x1="232" y1="51" x2="288" y2="51" pathLength="1" />
+      <circle class="ink thin" cx="260" cy="55" r="5" pathLength="1" />
+      <path class="ink thin" pathLength="1" d="M246,96 L274,96 L276,122 L244,122 Z" />
+
+      <!-- body axes from the CG -->
+      <g class="axes">
+        <line class="ink axis" x1="260" y1="166" x2="260" y2="18" marker-end="url(#arw)" pathLength="1" />
+        <line class="ink axis" x1="260" y1="166" x2="520" y2="166" marker-end="url(#arw)" pathLength="1" />
+        <text x="268" y="26" class="t ax">x<tspan dy="3" class="sub">b</tspan></text>
+        <text x="510" y="158" class="t ax">y<tspan dy="3" class="sub">b</tspan></text>
+        <!-- CG symbol -->
+        <circle cx="260" cy="166" r="8" fill="none" stroke="#fff" stroke-width="1.3" />
+        <path d="M260,158 A8,8 0 0 1 268,166 L260,166 Z M260,174 A8,8 0 0 1 252,166 L260,166 Z" fill="#fff" />
+        <!-- z_b into page -->
+        <g transform="translate(300,208)">
+          <circle r="6" fill="none" stroke="#fff" stroke-width="1.2" />
+          <path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="1.2" />
+          <text x="10" y="4" class="t ax">z<tspan dy="3" class="sub">b</tspan></text>
+        </g>
+      </g>
+
+      <!-- relative wind + sideslip -->
+      <line class="ink wind" x1="150" y1="20" x2="244" y2="150" marker-end="url(#arw)" pathLength="1" />
+      <text x="128" y="18" class="t">V∞</text>
+      <path class="ink thin" d="M260,108 A58,58 0 0 0 226,119" pathLength="1" fill="none" />
+      <text x="228" y="104" class="t greek">β</text>
+
+      <!-- span dimension -->
+      <g class="dim">
+        <line x1="40" y1="196" x2="40" y2="236" />
+        <line x1="480" y1="196" x2="480" y2="236" />
+        <line x1="40" y1="228" x2="480" y2="228" marker-start="url(#tick)" marker-end="url(#tick)" />
+        <rect x="216" y="220" width="88" height="16" fill="var(--bg)" />
+        <text x="260" y="232" class="t c">b = 11.0 m</text>
+      </g>
+
+      <!-- callouts -->
+      <g class="callouts">
+        <path d="M296,52 L330,40 L420,40" /><text x="334" y="34" class="t">PROPULSION · FUEL FLOW · m(t)</text>
+        <path d="M120,150 L92,112 L-10,112" /><text x="-10" y="104" class="t">AERO TABLES  C(α, β, δ)</text>
+        <path d="M254,172 L180,262 L60,262" /><text x="60" y="254" class="t">CG · INERTIA TENSOR  I</text>
+        <path d="M332,312 L372,346 L470,346" /><text x="376" y="340" class="t">δe  STABILATOR  ·  δr  RUDDER</text>
+      </g>
+    </g>
+
+    <!-- title block -->
+    <g class="tb" transform="translate(300,384)">
+      <rect width="250" height="74" />
+      <line x1="0" y1="26" x2="250" y2="26" />
+      <line x1="0" y1="50" x2="250" y2="50" />
+      <line x1="120" y1="26" x2="120" y2="74" />
+      <text x="8" y="17" class="t b">6-DOF RIGID-BODY MODEL · PLAN</text>
+      <text x="8" y="42" class="t s">DRAWN  N.K. SHETTY</text>
+      <text x="128" y="42" class="t s">SCALE  NTS</text>
+      <text x="8" y="66" class="t s">DWG  NKS-000</text>
+      <text x="128" y="66" class="t s">SHEET  1 / 1</text>
+    </g>
+  </svg>
+</figure>
+
+<style>
+  .bp { margin: 0; }
+  svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .ink { fill: none; stroke: #fff; stroke-width: 1.6; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: ink 2.2s cubic-bezier(0.6, 0.05, 0.3, 1) forwards; }
+  .ink.thin { stroke-width: 1; opacity: 0.8; }
+  .cl { stroke: #fff; stroke-width: 0.8; stroke-opacity: 0.55; stroke-dasharray: 12 4 2 4; animation: fade 0.8s 0.2s both; }
+  .ink.axis { stroke-width: 1.3; animation-delay: 1.4s; }
+  .ink.wind { stroke-width: 1.1; stroke: var(--amber); animation-delay: 1.8s; }
+  @keyframes ink { to { stroke-dashoffset: 0; } }
+
+  .axes circle, .axes path, .axes g, .axes text { opacity: 0; animation: fade 0.6s 2s forwards; }
+  .dim line { stroke: #fff; stroke-width: 0.9; opacity: 0.75; }
+  .dim, .callouts, .tb, .t { animation: fade 0.8s 2.1s both; }
+  .callouts path { fill: none; stroke: #fff; stroke-width: 0.8; opacity: 0.6; }
+  .tb rect, .tb line { fill: none; stroke: #fff; stroke-width: 1; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+  .t { font: 500 10.5px var(--mono); fill: #dce9fb; letter-spacing: 0.06em; }
+  .t.c { text-anchor: middle; }
+  .t.ax { font-size: 14px; font-style: italic; fill: #fff; font-family: var(--sans); }
+  .t .sub { font-size: 9px; }
+  .t.greek { font-size: 14px; fill: var(--amber); font-family: var(--sans); font-style: italic; }
+  .t.b { font-weight: 600; fill: #fff; }
+  .t.s { font-size: 9.5px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ink { animation: none; stroke-dashoffset: 0; }
+    .cl, .axes circle, .axes path, .axes g, .axes text, .dim, .callouts, .tb, .t { animation: none; opacity: 1; }
+  }
+</style>

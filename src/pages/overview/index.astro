@@ -1,0 +1,14 @@
+---
+// Old URL from the first version of the site: send visitors to the homepage.
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0; url=${base}/`} />
+    <link rel="canonical" href={`${base}/`} />
+    <title>Redirecting…</title>
+  </head>
+  <body><a href={`${base}/`}>Continue to the portfolio →</a></body>
+</html>

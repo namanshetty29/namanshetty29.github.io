@@ -16,7 +16,7 @@ export type Dest = {
 
 const WORLD_W = 3600;
 const WORLD_H = 2600;
-const TS = 3; // world px per terrain px
+const TS = 2; // world px per terrain px
 const NEAR = 105; // airport capture radius
 const MAX_BANK = (35 * Math.PI) / 180;
 const KIND_COLOR: Record<Dest['kind'], string> = {
@@ -58,7 +58,7 @@ function makeNoise(seed: number) {
   };
   return (x: number, y: number) => {
     let s = 0, amp = 0.5, f = 1, norm = 0;
-    for (let o = 0; o < 5; o++) {
+    for (let o = 0; o < 4; o++) {
       s += amp * vnoise(x * f, y * f);
       norm += amp;
       amp *= 0.5;
@@ -69,28 +69,31 @@ function makeNoise(seed: number) {
 }
 
 function lerp(a: number, b: number, t: number) { return a + (b - a) * t; }
-function mix(c1: number[], c2: number[], t: number) { return [lerp(c1[0], c2[0], t), lerp(c1[1], c2[1], t), lerp(c1[2], c2[2], t)]; }
 
-const BANDS: [number, number[]][] = [
-  [0.0, [8, 28, 48]],
-  [0.36, [14, 52, 82]],
-  [0.43, [28, 88, 118]],
-  [0.455, [196, 180, 136]],
-  [0.48, [92, 128, 66]],
-  [0.58, [62, 104, 52]],
-  [0.68, [44, 80, 44]],
-  [0.76, [104, 102, 78]],
-  [0.85, [140, 134, 120]],
-  [0.93, [226, 230, 226]],
-  [1.01, [240, 244, 242]],
-];
-function colorAt(e: number) {
-  for (let i = 0; i < BANDS.length - 1; i++) {
-    const [e0, c0] = BANDS[i], [e1, c1] = BANDS[i + 1];
-    if (e <= e1) return mix(c0, c1, Math.max(0, Math.min(1, (e - e0) / (e1 - e0))));
+// Soft cloud sprite (and its ground shadow) pre-rendered once per cloud.
+function cloudSprite(puffs: { dx: number; dy: number; r: number }[], color: string, alpha: number) {
+  const W = 360, H = 220;
+  const cv = document.createElement('canvas');
+  cv.width = W;
+  cv.height = H;
+  const c = cv.getContext('2d')!;
+  for (const p of puffs) {
+    const g = c.createRadialGradient(W / 2 + p.dx, H / 2 + p.dy, 0, W / 2 + p.dx, H / 2 + p.dy, p.r);
+    g.addColorStop(0, `rgba(${color},${alpha})`);
+    g.addColorStop(0.6, `rgba(${color},${alpha * 0.7})`);
+    g.addColorStop(1, `rgba(${color},0)`);
+    c.fillStyle = g;
+    c.beginPath();
+    c.arc(W / 2 + p.dx, H / 2 + p.dy, p.r, 0, Math.PI * 2);
+    c.fill();
   }
-  return BANDS[BANDS.length - 1][1];
+  return cv;
 }
+
+// Aeronautical-chart style: stepped hypsometric tints + contour lines + a crisp coastline.
+const WATER = [[9, 30, 52], [13, 44, 72], [20, 62, 96]];
+const LAND = [[66, 102, 60], [78, 113, 65], [94, 123, 71], [114, 130, 79], [136, 135, 90], [154, 143, 106], [172, 163, 136], [200, 200, 194]];
+const SEA = 0.455;
 
 function buildTerrain(dests: Dest[]) {
   const w = Math.ceil(WORLD_W / TS), h = Math.ceil(WORLD_H / TS);
@@ -120,21 +123,37 @@ function buildTerrain(dests: Dest[]) {
   cv.height = h;
   const ctx = cv.getContext('2d')!;
   const img = ctx.createImageData(w, h);
+  const grain = mulberry32(3);
+  const level = (e: number) => (e < SEA ? -1 - Math.min(2, Math.floor((SEA - e) / 0.035)) : Math.min(LAND.length - 1, Math.floor((e - SEA) / 0.055)));
+  const lv = new Int8Array(w * h);
+  for (let k = 0; k < w * h; k++) lv[k] = level(elev[k]);
   for (let j = 0; j < h; j++) {
     for (let i = 0; i < w; i++) {
-      const e = elev[j * w + i];
-      let c = colorAt(e);
-      if (e > 0.455) {
-        // hillshade from the north-west
-        const e2 = elev[Math.max(0, j - 1) * w + Math.max(0, i - 1)];
-        const s = Math.max(-0.35, Math.min(0.35, (e - e2) * 9));
-        c = c.map((v) => v * (1 + s));
+      const idx = j * w + i;
+      const e = elev[idx];
+      const L = lv[idx];
+      const R = lv[j * w + Math.min(w - 1, i + 1)];
+      const D = lv[Math.min(h - 1, j + 1) * w + i];
+      let c: number[];
+      if (L < 0) {
+        c = WATER[Math.min(2, 2 + L + 1)].slice();
+        if (R >= 0 || D >= 0) c = [150, 190, 205]; // surf line
       } else {
-        // subtle water ripple
-        const rip = Math.sin(i * 0.35 + j * 0.12) * 2;
-        c = c.map((v) => v + rip);
+        c = LAND[L].slice();
+        if (R < 0 || D < 0 || (i > 0 && lv[idx - 1] < 0) || (j > 0 && lv[idx - w] < 0)) {
+          c = [206, 192, 146]; // beach
+        } else {
+          // gentle hillshade from the north-west
+          const e2 = elev[Math.max(0, j - 2) * w + Math.max(0, i - 2)];
+          const s = Math.max(-0.14, Math.min(0.14, (e - e2) * 6));
+          c = c.map((v) => v * (1 + s));
+          // contour line between tint steps
+          if (R !== L || D !== L) c = c.map((v) => v * 0.72);
+        }
       }
-      const k = (j * w + i) * 4;
+      const g = (grain() - 0.5) * 6;
+      c = c.map((v) => v + g);
+      const k = idx * 4;
       img.data[k] = c[0];
       img.data[k + 1] = c[1];
       img.data[k + 2] = c[2];
@@ -181,11 +200,15 @@ export function startFlight(opts: {
 
   // clouds
   const cr = mulberry32(11);
-  const clouds = Array.from({ length: 34 }, () => ({
-    x: cr() * WORLD_W,
-    y: cr() * WORLD_H,
-    puffs: Array.from({ length: 5 + Math.floor(cr() * 5) }, () => ({ dx: (cr() - 0.5) * 140, dy: (cr() - 0.5) * 60, r: 30 + cr() * 46 })),
-  }));
+  const clouds = Array.from({ length: 22 }, () => {
+    const puffs = Array.from({ length: 6 + Math.floor(cr() * 6) }, () => ({ dx: (cr() - 0.5) * 150, dy: (cr() - 0.5) * 56, r: 34 + cr() * 44 }));
+    return {
+      x: cr() * WORLD_W,
+      y: cr() * WORLD_H,
+      sprite: cloudSprite(puffs, '248,250,252', 0.42),
+      shadow: cloudSprite(puffs, '0,10,20', 0.13),
+    };
+  });
 
   // visited (session)
   const visited = new Set<string>(JSON.parse(sessionStorage.getItem('nks-visited') || '[]'));
@@ -198,8 +221,8 @@ export function startFlight(opts: {
     x: lastDest ? lastDest.x : WORLD_W / 2,
     y: lastDest ? lastDest.y + 40 : WORLD_H / 2 + 120,
     h: lastDest ? Math.PI : 0, // heading, 0 = north, clockwise
-    v: 150,
-    vTarget: 150,
+    v: 90,
+    vTarget: 90,
     bank: 0,
     alt: lastDest ? 200 : 2500,
     scale: 1,
@@ -219,6 +242,7 @@ export function startFlight(opts: {
   // view
   let vw = 0, vh = 0, zoom = 1;
   const cam = { x: plane.x, y: plane.y };
+  (window as unknown as { __nks: unknown }).__nks = { plane, cam }; // read-only debug handle for tests
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     vw = canvas.clientWidth;
@@ -304,7 +328,7 @@ export function startFlight(opts: {
       ui.hud.classList.remove('hidden');
       sessionStorage.setItem('nks-flown', '1');
       if (withAutopilot) setAutopilot(true);
-      else toast('Arrow keys / WASD to fly · click & hold to steer', 4);
+      else toast(matchMedia('(pointer: coarse)').matches ? 'Touch & hold to steer · fly over an airport' : 'Arrow keys / WASD to fly · click & hold to steer', 4);
       canvas.focus();
     },
     showIntro() {
@@ -366,12 +390,12 @@ export function startFlight(opts: {
       }
     } else if (introOpen) {
       if (!reduce) targetBank = MAX_BANK * 0.45;
-      plane.vTarget = reduce ? 0 : 130;
+      plane.vTarget = reduce ? 0 : 80;
     } else {
       if (keys.has('arrowleft') || keys.has('a')) targetBank = -MAX_BANK;
       if (keys.has('arrowright') || keys.has('d')) targetBank = MAX_BANK;
-      if (keys.has('arrowup') || keys.has('w')) plane.vTarget = Math.min(290, plane.vTarget + 140 * dt);
-      if (keys.has('arrowdown') || keys.has('s')) plane.vTarget = Math.max(80, plane.vTarget - 140 * dt);
+      if (keys.has('arrowup') || keys.has('w')) plane.vTarget = Math.min(170, plane.vTarget + 60 * dt);
+      if (keys.has('arrowdown') || keys.has('s')) plane.vTarget = Math.max(55, plane.vTarget - 60 * dt);
 
       if (steer) desired = Math.atan2(steer.x - plane.x, -(steer.y - plane.y));
 
@@ -381,7 +405,7 @@ export function startFlight(opts: {
         if (apHold > 0) {
           apHold -= dt;
           targetBank = MAX_BANK * 0.8; // orbit the airport
-          plane.vTarget = 120;
+          plane.vTarget = 80;
           if (apHold <= 0) {
             visited.add(d.id);
             saveVisited();
@@ -391,7 +415,7 @@ export function startFlight(opts: {
           }
         } else {
           desired = Math.atan2(d.x - plane.x, -(d.y - plane.y));
-          plane.vTarget = dist > 500 ? 250 : 150;
+          plane.vTarget = dist > 500 ? 150 : 95;
           if (dist < 60) apHold = 4.5;
         }
       }
@@ -405,14 +429,14 @@ export function startFlight(opts: {
       if (desired !== null) targetBank = Math.max(-MAX_BANK, Math.min(MAX_BANK, wrap(desired - plane.h) * 1.8));
     }
 
-    plane.bank += (targetBank - plane.bank) * Math.min(1, dt * 4);
+    plane.bank += (targetBank - plane.bank) * Math.min(1, dt * 2.5);
     plane.v += (plane.vTarget - plane.v) * Math.min(1, dt * 1.5);
-    const turnRate = 1.25 * Math.tan(plane.bank) * Math.sqrt(150 / Math.max(plane.v, 60));
+    const turnRate = 0.85 * Math.tan(plane.bank) * Math.sqrt(120 / Math.max(plane.v, 55));
     plane.h = wrap(plane.h + turnRate * dt);
     plane.x += Math.sin(plane.h) * plane.v * dt;
     plane.y -= Math.cos(plane.h) * plane.v * dt;
     if (!landing) {
-      const altTarget = introOpen ? 2500 : 900 + (plane.v - 80) * 10;
+      const altTarget = introOpen ? 2500 : 900 + (plane.v - 55) * 14;
       plane.alt += (altTarget - plane.alt) * Math.min(1, dt * 0.8);
     }
 
@@ -423,7 +447,7 @@ export function startFlight(opts: {
     }
 
     // camera with lead
-    const lead = 0.55;
+    const lead = 0.8;
     const tx = plane.x + Math.sin(plane.h) * plane.v * lead;
     const ty = plane.y - Math.cos(plane.h) * plane.v * lead;
     cam.x += (tx - cam.x) * Math.min(1, dt * 2.2);
@@ -447,7 +471,7 @@ export function startFlight(opts: {
     }
 
     // HUD
-    ui.spd.textContent = String(Math.round(plane.v * 0.5)).padStart(3, '0');
+    ui.spd.textContent = String(Math.round(plane.v * 0.9)).padStart(3, '0');
     ui.alt.textContent = String(Math.round(plane.alt / 10) * 10).padStart(4, '0');
     ui.hdg.textContent = String(Math.round(((plane.h * 180) / Math.PI + 360) % 360)).padStart(3, '0');
     ui.visited.textContent = `${[...visited].filter((id) => dests.some((d) => d.id === id)).length}/${dests.length}`;
@@ -503,13 +527,10 @@ export function startFlight(opts: {
     ctx.drawImage(terrain, tl.x / TS, tl.y / TS, vw / zoom / TS, vh / zoom / TS, 0, 0, vw, vh);
 
     // cloud shadows (on ground)
-    ctx.fillStyle = 'rgba(0,0,0,0.16)';
     for (const c of clouds) {
       const s = toScreen(c.x + 60, c.y + 80);
       if (s.x < -300 || s.y < -300 || s.x > vw + 300 || s.y > vh + 300) continue;
-      ctx.beginPath();
-      for (const p of c.puffs) { ctx.moveTo(s.x + p.dx * zoom + p.r * zoom, s.y + p.dy * zoom); ctx.arc(s.x + p.dx * zoom, s.y + p.dy * zoom, p.r * zoom, 0, Math.PI * 2); }
-      ctx.fill();
+      ctx.drawImage(c.shadow, s.x - 180 * zoom, s.y - 110 * zoom, 360 * zoom, 220 * zoom);
     }
 
     // flight-plan route
@@ -580,7 +601,13 @@ export function startFlight(opts: {
       ctx.fillStyle = '#eef4f8';
       ctx.shadowColor = 'rgba(0,0,0,0.8)';
       ctx.shadowBlur = 4;
-      ctx.fillText(d.name + (visited.has(d.id) ? '  ✓' : ''), s.x, ly + 22);
+      const small = vw < 760;
+      const nearPlane = Math.hypot(d.x - plane.x, d.y - plane.y) < 320;
+      if (!small || nearPlane) {
+        const max = small ? 22 : 30;
+        const nm = d.name.length > max ? d.name.slice(0, max - 1).trimEnd() + '…' : d.name;
+        ctx.fillText(nm + (visited.has(d.id) ? '  ✓' : ''), s.x, ly + 22);
+      }
       ctx.shadowBlur = 0;
     }
 
@@ -634,11 +661,10 @@ export function startFlight(opts: {
       if (sx < -300 || sy < -300 || sx > vw + 300 || sy > vh + 300) continue;
       // fade clouds near the plane so it never hides
       const dp = Math.hypot(sx - ps.x, sy - ps.y);
-      const a = Math.min(0.55, Math.max(0.08, (dp - 60) / 400));
-      ctx.fillStyle = `rgba(245,248,252,${a})`;
-      ctx.beginPath();
-      for (const p of c.puffs) { ctx.moveTo(sx + p.dx * zoom + p.r * zoom * 1.1, sy + p.dy * zoom); ctx.arc(sx + p.dx * zoom, sy + p.dy * zoom, p.r * zoom * 1.1, 0, Math.PI * 2); }
-      ctx.fill();
+      ctx.globalAlpha = Math.min(1, Math.max(0.15, (dp - 50) / 260));
+      const cz = zoom * 1.15;
+      ctx.drawImage(c.sprite, sx - 180 * cz, sy - 110 * cz, 360 * cz, 220 * cz);
+      ctx.globalAlpha = 1;
     }
 
     // steer target marker
@@ -657,12 +683,19 @@ export function startFlight(opts: {
       const padX = 30, padTop = 84, padBot = vw < 760 ? 130 : 78;
       const cx = vw / 2, cy = (padTop + (vh - padBot)) / 2;
       const hw = vw / 2 - padX, hh = (vh - padBot - padTop) / 2;
+      const placed: { x: number; y: number }[] = [];
       for (const d of dests) {
         const s = toScreen(d.x, d.y);
         if (s.x > 0 && s.y > 0 && s.x < vw && s.y < vh) continue;
         const dx = s.x - cx, dy = s.y - cy;
         const k = Math.min(hw / Math.abs(dx || 1e-6), hh / Math.abs(dy || 1e-6));
-        const ex = cx + dx * k, ey = cy + dy * k;
+        let ex = cx + dx * k, ey = cy + dy * k;
+        // nudge along the edge until it doesn't collide with an earlier pointer
+        const alongX = Math.abs(ex - cx) < hw - 1; // on top/bottom edge → slide horizontally
+        for (let tries = 0; tries < 8 && placed.some((p) => Math.hypot(p.x - ex, p.y - ey) < 30); tries++) {
+          if (alongX) ex += ex < cx ? 30 : -30; else ey += ey < cy ? 30 : -30;
+        }
+        placed.push({ x: ex, y: ey });
         const a = Math.atan2(dy, dx);
         const color = KIND_COLOR[d.kind];
         const isTarget = autopilot && dests[apIndex] === d;
@@ -706,7 +739,7 @@ export function startFlight(opts: {
 
   let lastT = performance.now();
   function frame(now: number) {
-    const dt = Math.min((now - lastT) / 1000, 0.05);
+    const dt = Math.max(0, Math.min((now - lastT) / 1000, 0.05)); // rAF time can predate lastT after a long task
     lastT = now;
     update(dt, now / 1000);
     draw(now / 1000);
@@ -720,7 +753,7 @@ export function startFlight(opts: {
       landing = null;
       plane.scale = 1;
       plane.alt = 300;
-      plane.v = plane.vTarget = 150;
+      plane.v = plane.vTarget = 90;
       plane.h = wrap(plane.h + Math.PI);
     }
   });

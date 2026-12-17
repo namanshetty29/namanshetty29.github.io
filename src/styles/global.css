@@ -1,27 +1,33 @@
 @import '@fontsource-variable/inter';
 @import '@fontsource/jetbrains-mono/400.css';
 @import '@fontsource/jetbrains-mono/600.css';
+@import '@fontsource/barlow-condensed/500.css';
+@import '@fontsource/barlow-condensed/600.css';
 
+/* ── Blueprint theme ──────────────────────────────────────────
+   Deep cyanotype blue, white line work, a drafting grid.
+   Variable names are shared by every component; change colours here. */
 :root {
-  --bg: #070b10;
-  --bg-2: #0b1118;
-  --panel: #0e1620;
-  --panel-2: #121c28;
-  --line: #1d2b39;
-  --line-2: #2a3c4e;
-  --text: #dbe6ef;
-  --muted: #8a9db0;
-  --dim: #5b6f82;
-  --hud: #3df5a7;      /* primary HUD green */
-  --hud-dim: #1f7d57;
-  --amber: #ffb547;    /* in-progress / caution */
-  --cyan: #63cdfa;     /* links */
+  --bg: #0b2d52;          /* blueprint blue */
+  --bg-2: #0a2847;        /* slightly deeper (figure wells) */
+  --panel: rgba(10, 36, 66, 0.55);
+  --panel-2: rgba(16, 52, 92, 0.55);
+  --line: rgba(220, 236, 255, 0.22);
+  --line-2: rgba(220, 236, 255, 0.45);
+  --text: #f2f7ff;
+  --muted: #b9cde6;
+  --dim: #86a5c9;
+  --hud: #ffffff;         /* primary line / accent: white ink */
+  --hud-dim: rgba(255, 255, 255, 0.45);
+  --amber: #ffd56b;       /* in progress (drafting highlighter) */
+  --cyan: #a8e1ff;        /* links */
   --sky: #1b3b5c;
   --ground: #4a3424;
 
   --sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
-  --radius: 10px;
+  --draft: 'Barlow Condensed', 'Arial Narrow', sans-serif; /* drafting lettering */
+  --radius: 2px;
   --max: 1160px;
 }
 
@@ -29,39 +35,35 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; background: var(--bg); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
   margin: 0;
-  background:
-    radial-gradient(1200px 600px at 80% -10%, rgba(61, 245, 167, 0.06), transparent 60%),
-    linear-gradient(var(--bg), var(--bg));
   color: var(--text);
   font-family: var(--sans);
   font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-}
-
-/* faint engineering grid behind everything */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
+  background-color: var(--bg);
+  /* drafting grid: fine 24 px, major 120 px, plus a soft vignette like real cyanotype paper */
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: linear-gradient(to bottom, black, transparent 90%);
-  z-index: -1;
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.06), transparent 60%),
+    radial-gradient(ellipse at 50% 120%, rgba(0, 10, 30, 0.45), transparent 60%),
+    linear-gradient(rgba(220, 236, 255, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(220, 236, 255, 0.075) 1px, transparent 1px),
+    linear-gradient(rgba(220, 236, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(220, 236, 255, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-attachment: fixed;
 }
 
 a { color: var(--cyan); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-h1, h2, h3, h4 { line-height: 1.2; margin: 0 0 0.5em; letter-spacing: -0.01em; }
+h1, h2, h3, h4 { line-height: 1.15; margin: 0 0 0.5em; }
+h1, h2 { font-family: var(--draft); font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; }
+h3 { letter-spacing: -0.005em; }
 
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 
@@ -69,44 +71,49 @@ h1, h2, h3, h4 { line-height: 1.2; margin: 0 0 0.5em; letter-spacing: -0.01em; }
 
 .label {
   font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.14em;
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--hud);
+  color: var(--muted);
 }
 
 .section { padding: 88px 0; }
 .section-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 36px; }
-.section-head h2 { font-size: clamp(26px, 3vw, 34px); margin: 0; }
-.section-head .rule { flex: 1; height: 1px; background: linear-gradient(90deg, var(--line-2), transparent); }
+.section-head h2 { font-size: clamp(30px, 3.6vw, 42px); margin: 0; }
+/* dimension-line rule: |———————| */
+.section-head .rule {
+  flex: 1; height: 9px; align-self: center;
+  border-left: 1px solid var(--line-2); border-right: 1px solid var(--line-2);
+  background: linear-gradient(var(--line-2), var(--line-2)) center / 100% 1px no-repeat;
+}
 
 .btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 10px 18px;
-  border-radius: 8px;
+  border-radius: var(--radius);
   border: 1px solid var(--line-2);
   color: var(--text);
   font-family: var(--mono);
-  font-size: 13px;
-  letter-spacing: 0.04em;
-  background: var(--panel);
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: transparent;
   transition: border-color 0.15s, background 0.15s, color 0.15s;
 }
-.btn:hover { text-decoration: none; border-color: var(--hud); color: var(--hud); }
-.btn.primary { background: var(--hud); border-color: var(--hud); color: #04140c; font-weight: 600; }
-.btn.primary:hover { background: #6bffc0; color: #04140c; }
+.btn:hover { text-decoration: none; border-color: #fff; background: rgba(255, 255, 255, 0.06); }
+.btn.primary { background: #fff; border-color: #fff; color: var(--bg); font-weight: 600; }
+.btn.primary:hover { background: #dcecff; color: var(--bg); }
 
 .tag {
   display: inline-block;
   font-family: var(--mono);
-  font-size: 11.5px;
-  padding: 3px 8px;
-  border: 1px solid var(--line-2);
-  border-radius: 5px;
+  font-size: 11px;
+  padding: 2px 8px;
+  border: 1px dashed var(--line-2);
+  border-radius: var(--radius);
   color: var(--muted);
-  background: rgba(255, 255, 255, 0.02);
 }
 
 .status {
@@ -114,21 +121,30 @@ h1, h2, h3, h4 { line-height: 1.2; margin: 0 0 0.5em; letter-spacing: -0.01em; }
   align-items: center;
   gap: 6px;
   font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.1em;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
+  padding: 2px 7px;
+  border: 1px solid currentColor;
+  border-radius: var(--radius);
 }
-.status::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
-.status.complete { color: var(--hud); }
+.status.complete { color: #fff; }
 .status.in-progress { color: var(--amber); }
 .status.exploratory { color: var(--cyan); }
 
+/* line-work frame with corner registration ticks */
 .panel {
-  background: linear-gradient(180deg, var(--panel-2), var(--panel));
-  border: 1px solid var(--line);
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--line-2);
   border-radius: var(--radius);
 }
 
-::selection { background: var(--hud); color: #04140c; }
+/* photos read as prints pinned to the drawing: blue duotone, true colour on hover */
+.print { filter: grayscale(1) contrast(1.05) brightness(1.05) sepia(0.25) hue-rotate(170deg) saturate(2.2); mix-blend-mode: screen; transition: filter 0.35s, mix-blend-mode 0.35s; }
+.print-wrap { background: #123c6a; }
+.print-wrap:hover .print, a:hover .print { filter: none; mix-blend-mode: normal; }
 
-:focus-visible { outline: 2px solid var(--hud); outline-offset: 3px; border-radius: 4px; }
+::selection { background: #fff; color: var(--bg); }
+
+:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }

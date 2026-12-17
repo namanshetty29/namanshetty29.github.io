@@ -1,0 +1,247 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { profile } from '../data/profile';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+
+// Airport code + map position (world is 3600 × 2600 px) for each project, by id.
+const AIRPORTS: Record<string, { code: string; x: number; y: number }> = {
+  '01-six-dof-flight-sim': { code: 'SIM6', x: 2350, y: 880 },
+  '02-raven-swft-evtol': { code: 'RVN', x: 2920, y: 720 },
+  '03-road-vibration-psd': { code: 'PSD', x: 3020, y: 1380 },
+  '04-ndi-vs-indi': { code: 'INDI', x: 2660, y: 1900 },
+  '05-mach3-inlet': { code: 'M3', x: 2060, y: 2140 },
+  '06-enceladus-ballistic-capture': { code: 'ENC', x: 1420, y: 2200 },
+  '07-cubesat-thermal': { code: 'SAT', x: 820, y: 1880 },
+  '08-uav-prototypes': { code: 'UAV', x: 600, y: 1260 },
+  '09-co2-heat-pump': { code: 'CO2', x: 860, y: 660 },
+};
+
+const dests = [
+  {
+    id: 'hq', code: 'HQ', name: 'About me', kind: 'info',
+    sub: `${profile.role}. M.S. Virginia Tech '26. ${profile.headline}.`,
+    url: `${base}/#about`, x: 1800, y: 1060, img: `${base}/img/naman.webp`,
+  },
+  ...projects.map((p) => {
+    const a = AIRPORTS[p.id] ?? { code: p.data.code, x: 400 + p.data.order * 300, y: 400 };
+    const m = p.data.metrics[0];
+    const cover = p.data.figures.find((f) => f.src);
+    return {
+      id: p.id, code: a.code, name: p.data.title.split(' — ')[0], kind: p.data.status,
+      sub: p.data.short, metric: m ? `${m.value} · ${m.label}` : undefined,
+      url: `${base}/projects/${p.id}/`, x: a.x, y: a.y, img: cover?.src ? `${base}${cover.src}` : undefined,
+    };
+  }),
+  {
+    id: 'fest', code: 'FEST', name: 'AeroMania (founder)', kind: 'info',
+    sub: 'Started a technical fest from zero: permissions, name, logo, team and sponsors. ~$30K raised.',
+    url: `${base}/#offduty`, x: 1460, y: 440, img: `${base}/img/aeromania-team.webp`,
+  },
+  {
+    id: 'log', code: 'LOG', name: 'Experience', kind: 'info',
+    sub: 'CPULD vibration research, VT teaching (120+ students), IISc, DRDO, CDX Aerospace, Team Antariksh.',
+    url: `${base}/#experience`, x: 1980, y: 1560,
+  },
+  {
+    id: 'twr', code: 'TWR', name: 'Contact tower', kind: 'contact',
+    sub: `Open to flight dynamics, controls, simulation and test roles. ${profile.email}`,
+    url: `mailto:${profile.email}`, x: 1280, y: 1440,
+  },
+];
+---
+
+<Base bare description={profile.tagline}>
+  <div class="sim">
+    <canvas id="world" tabindex="0" aria-label="Interactive map. Fly a small aircraft to airports that open portfolio pages. A list of the same pages is in the intro panel."></canvas>
+
+    <!-- HUD -->
+    <div id="hud" class="hud hidden">
+      <div class="top-left">
+        <span class="mark mono">{profile.callsign}</span>
+        <span class="who">{profile.name}<small class="mono">Fly to an airport · ↵ to land</small></span>
+      </div>
+      <div class="top-right">
+        <button id="autopilot" class="hb mono" type="button">▶ Autopilot tour</button>
+        <button id="help" class="hb mono" type="button" aria-label="Show intro and destination list">? Menu</button>
+        <a class="hb mono skip" href={`${base}/`}>Normal view →</a>
+      </div>
+      <div class="instruments mono" aria-hidden="true">
+        <div><span>SPD</span><b id="spd">000</b><i>kt</i></div>
+        <div><span>ALT</span><b id="alt">0000</b><i>ft</i></div>
+        <div><span>HDG</span><b id="hdg">000</b><i>°</i></div>
+        <div><span>VISITED</span><b id="visited">0/0</b></div>
+      </div>
+      <canvas id="minimap" width="216" height="156" aria-hidden="true"></canvas>
+      <div class="keys mono" aria-hidden="true">
+        <span><kbd>←</kbd><kbd>→</kbd> bank</span>
+        <span><kbd>↑</kbd><kbd>↓</kbd> throttle</span>
+        <span><kbd>↵</kbd> land</span>
+        <span><kbd>P</kbd> autopilot</span>
+        <span>or click &amp; hold to steer</span>
+      </div>
+    </div>
+
+    <div id="panel" class="panel-pop" role="status" aria-live="polite"></div>
+    <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+
+    <!-- Intro / menu -->
+    <section id="intro" class="intro">
+      <div class="card">
+        <p class="label">// Pre-flight briefing</p>
+        <h1>Hi, I’m Naman.<br /><span>I build things that fly.</span></h1>
+        <p class="lede">
+          Aerospace engineer: flight dynamics, controls, simulation and hardware test. I wrote a 6-DOF flight simulator,
+          so this portfolio is one too. Fly to an airport to open a project.
+        </p>
+        <div class="btns">
+          <button id="takeoff" class="btn primary" type="button">✈ Take off</button>
+          <button id="tour" class="btn" type="button">▶ Autopilot tour</button>
+          <a class="btn" href={`${base}/`}>Skip to normal view →</a>
+        </div>
+        <p class="how mono">Arrow keys / WASD · or click &amp; hold to steer · ↵ to land</p>
+
+        <details class="plan">
+          <summary class="mono">Flight plan: all {dests.length} destinations</summary>
+          <ul>
+            {
+              dests.map((d) => (
+                <li>
+                  <a href={d.url}>
+                    <span class:list={['code', 'mono', d.kind]}>{d.code}</span>
+                    <span>{d.name}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <noscript>
+      <div class="intro"><div class="card"><h1>Naman Kumar Shetty</h1><p><a href={`${base}/`}>Open the portfolio →</a></p></div></div>
+    </noscript>
+  </div>
+
+  <script is:inline type="application/json" id="dests" set:html={JSON.stringify(dests)} />
+</Base>
+
+<script>
+  import { startFlight, type Dest } from '../scripts/flight';
+  const $ = (id: string) => document.getElementById(id)!;
+  const dests = JSON.parse($('dests').textContent || '[]') as Dest[];
+
+  // wait for fonts so canvas labels render in the right face
+  document.fonts.ready.then(() => {
+    const api = startFlight({
+      canvas: $('world') as HTMLCanvasElement,
+      minimap: $('minimap') as HTMLCanvasElement,
+      dests,
+      ui: {
+        intro: $('intro'), panel: $('panel'), hud: $('hud'),
+        spd: $('spd'), alt: $('alt'), hdg: $('hdg'), visited: $('visited'),
+        toast: $('toast'), autoBtn: $('autopilot'),
+      },
+    });
+    $('takeoff').addEventListener('click', () => api.takeOff(false));
+    $('tour').addEventListener('click', () => api.takeOff(true));
+    $('help').addEventListener('click', () => api.showIntro());
+  });
+</script>
+
+<style>
+  .sim { position: fixed; inset: 0; background: #081c30; }
+  #world { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; outline: none; }
+
+  .hidden { display: none !important; }
+
+  /* HUD */
+  .hud { position: absolute; inset: 0; pointer-events: none; }
+  .hud > * { pointer-events: auto; }
+  .top-left { position: absolute; top: 16px; left: 16px; display: flex; align-items: center; gap: 12px; padding: 8px 14px 8px 8px; background: rgba(7, 11, 16, 0.78); border: 1px solid var(--line-2); border-radius: 10px; backdrop-filter: blur(6px); }
+  .mark { color: var(--hud); border: 1px solid var(--hud-dim); padding: 4px 7px; border-radius: 5px; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; }
+  .who { display: grid; font-weight: 600; font-size: 14px; line-height: 1.25; }
+  .who small { font-weight: 400; font-size: 10.5px; color: var(--muted); letter-spacing: 0.06em; }
+  .top-right { position: absolute; top: 16px; right: 16px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .hb { font-size: 12px; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line-2); background: rgba(7, 11, 16, 0.78); color: var(--text); cursor: pointer; backdrop-filter: blur(6px); }
+  .hb:hover { border-color: var(--hud); color: var(--hud); text-decoration: none; }
+  :global(.hb.on) { border-color: var(--amber) !important; color: var(--amber) !important; }
+  .skip { color: var(--hud); }
+
+  .instruments { position: absolute; left: 16px; bottom: 16px; display: flex; gap: 6px; }
+  .instruments div { display: grid; padding: 8px 12px; min-width: 76px; background: rgba(7, 11, 16, 0.8); border: 1px solid var(--line-2); border-radius: 8px; }
+  .instruments span { font-size: 9.5px; color: var(--dim); letter-spacing: 0.16em; }
+  .instruments b { font-size: 20px; color: var(--hud); font-weight: 600; line-height: 1.2; }
+  .instruments i { font-style: normal; font-size: 10px; color: var(--muted); }
+  #minimap { position: absolute; right: 16px; bottom: 16px; width: 216px; height: 156px; border-radius: 8px; border: 1px solid var(--line-2); background: #000; }
+  .keys { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; gap: 14px; font-size: 11px; color: rgba(219, 230, 239, 0.75); text-shadow: 0 1px 3px #000; white-space: nowrap; }
+  kbd { display: inline-block; font: 600 10.5px var(--mono); padding: 1px 5px; margin-right: 2px; border-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(7, 11, 16, 0.6); }
+
+  /* proximity panel */
+  .panel-pop {
+    --k: var(--hud);
+    position: absolute; left: 50%; top: 84px; transform: translate(-50%, -12px); width: min(560px, calc(100vw - 32px));
+    display: flex; gap: 0; overflow: hidden; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s;
+    background: rgba(9, 14, 20, 0.92); border: 1px solid var(--k); border-radius: 12px; backdrop-filter: blur(8px);
+    box-shadow: 0 18px 50px -20px rgba(0, 0, 0, 0.8);
+  }
+  :global(.panel-pop.show) { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  .panel-pop :global(img) { width: 150px; object-fit: cover; flex-shrink: 0; }
+  .panel-pop :global(.pb) { padding: 14px 18px 16px; display: grid; gap: 4px; }
+  .panel-pop :global(.pc) { display: flex; gap: 10px; align-items: center; font: 600 11px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; }
+  .panel-pop :global(.code) { color: var(--k); border: 1px solid var(--k); padding: 2px 6px; border-radius: 4px; }
+  .panel-pop :global(.kind) { color: var(--muted); }
+  .panel-pop :global(h3) { margin: 4px 0 0; font-size: 18px; }
+  .panel-pop :global(p) { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.45; }
+  .panel-pop :global(.metric) { color: var(--k); font: 600 12.5px var(--mono); margin-top: 2px; }
+  .panel-pop :global(.land) {
+    justify-self: start; margin-top: 8px; font: 600 13px var(--mono); padding: 8px 14px; border-radius: 8px;
+    background: var(--k); color: #04140c;
+  }
+  .panel-pop :global(.land:hover) { text-decoration: none; filter: brightness(1.1); }
+  .panel-pop :global(.land kbd) { border-color: rgba(0, 0, 0, 0.35); background: rgba(0, 0, 0, 0.12); color: #04140c; margin-left: 4px; }
+
+  .toast { position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); padding: 8px 14px; border-radius: 8px; font-size: 12.5px; background: rgba(7, 11, 16, 0.85); border: 1px solid var(--line-2); color: var(--text); opacity: 0; transition: opacity 0.25s; pointer-events: none; white-space: nowrap; }
+  :global(.toast.show) { opacity: 1; }
+
+  /* intro */
+  .intro { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; background: radial-gradient(ellipse at center, rgba(7, 11, 16, 0.15), rgba(7, 11, 16, 0.65)); overflow-y: auto; }
+  .card { width: min(620px, 100%); padding: 34px 34px 26px; background: rgba(9, 14, 20, 0.9); border: 1px solid var(--line-2); border-radius: 16px; backdrop-filter: blur(10px); box-shadow: 0 30px 80px -30px #000; }
+  .card h1 { font-size: clamp(32px, 5vw, 48px); letter-spacing: -0.02em; margin: 10px 0 14px; }
+  .card h1 span { color: var(--hud); }
+  .lede { color: #c3d1dd; font-size: 16.5px; margin: 0 0 22px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btns button { cursor: pointer; font-size: 14px; padding: 12px 18px; }
+  .how { font-size: 11.5px; color: var(--dim); margin: 14px 0 0; }
+  .plan { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 14px; }
+  .plan summary { cursor: pointer; font-size: 12.5px; color: var(--muted); }
+  .plan ul { list-style: none; padding: 0; margin: 12px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; }
+  .plan a { display: flex; gap: 10px; align-items: center; padding: 5px 0; color: var(--text); font-size: 14px; }
+  .plan .code { font-size: 11px; min-width: 4.4ch; color: var(--hud); }
+  .plan .code.in-progress { color: var(--amber); }
+  .plan .code.exploratory { color: var(--cyan); }
+  .plan .code.info { color: #c9a7ff; }
+  .plan .code.contact { color: #ff7a8a; }
+
+  @media (max-width: 760px) {
+    .keys { display: none; }
+    .top-left { top: 12px; left: 12px; padding: 6px; }
+    .top-left .who { display: none; }
+    .top-right { top: 12px; right: 12px; gap: 6px; }
+    .hb { padding: 8px 10px; font-size: 11.5px; }
+    #minimap { width: 120px; height: 87px; right: 12px; bottom: 12px; }
+    .instruments { left: 12px; bottom: 12px; gap: 5px; }
+    .instruments div { min-width: 0; padding: 6px 8px; }
+    .instruments b { font-size: 15px; }
+    .instruments div:nth-child(4) { display: none; }
+    .top-right .skip { display: none; }
+    .toast { bottom: 116px; white-space: normal; text-align: center; max-width: calc(100vw - 32px); }
+    .panel-pop { top: auto; bottom: 112px; }
+    .panel-pop :global(img) { width: 96px; }
+    .plan ul { grid-template-columns: 1fr; }
+    .card { padding: 24px 20px 20px; }
+  }
+</style>
