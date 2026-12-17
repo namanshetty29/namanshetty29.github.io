@@ -170,13 +170,13 @@ export const skills = [
 // "Beyond the lab" section: leadership, workshops, life outside work.
 export const offDuty = [
   {
-    kicker: 'Leadership · Founder',
-    title: 'Building a technical fest from the ground up',
-    text: 'AeroMania was not an established event. There was no name, no logo, no past editions, no reputation and no sponsor list to call. I started it from zero at R.V. College of Engineering: getting the permissions, naming it, designing the logo, recruiting and managing the organizing team, and building the industry connections needed to fund it. For the 2023 edition I led a core team of about 15 students through planning, budget and logistics, and we raised roughly $30K in sponsorship for a fest nobody had heard of yet.',
+    kicker: 'Leadership',
+    title: 'Starting a technical fest from scratch',
+    text: 'AeroMania wasn’t an established event when it began. There was no name, no logo, no past editions and no sponsors to call. Getting it off the ground at R.V. College of Engineering meant working through everything from the start: permissions, a name and logo, putting a team together, and finding companies willing to back something new. For the 2023 edition, a core team of about 15 students shared the planning, budget and logistics, and together we raised roughly $30K in sponsorship for a fest nobody had heard of yet. It taught me a lot about earning people’s trust before you have a track record.',
     link: { label: 'AeroMania on Instagram', url: 'https://www.instagram.com/aeromania_rvce/' },
     img: '/img/aeromania-team.webp',
     alt: 'Large group photo of the AeroMania organizing team outdoors, with Naman seated in the centre front',
-    caption: 'With the AeroMania organizing team. I’m front and centre.',
+    caption: 'The AeroMania organizing team, the people who made it happen.',
   },
   {
     kicker: 'Hobby',
